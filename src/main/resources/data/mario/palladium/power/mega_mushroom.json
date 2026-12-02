@@ -1,26 +1,14 @@
 {
     "name": "MegaMushroom",
     "icon": "minecraft:command_block",
-    "energy_bars": {
-        "stamina": {
-            "max": 100,
-            "color": "00aaff",
-            "visibility": false,
-            "synced_value": {
-                "type": "palladium:integer_data_attachment",
-                "attachment": "mario:mega_mushroom_energy_bar",
-                "fallback": 100
-            }
-        }
-    },
     "abilities": {
         "eat": {
             "type": "palladium:action",
             "first_tick_action": {
                 "type": "palladium:run_command",
                 "command": [
-                    "palladium data-attachment set entity @s mega_mushroom_energy_bar 100",
-                    "palladium superpower add mario:mega_mushroom_form",
+                    "palladium data-attachment set entity @s mario:mega_mushroom_energy_bar 1000",
+                    "palladium superpower add mario:mega_mushroom_form @s",
                     "clear @s marioaddonmod:mega_mushroom 1"
                 ]
             },

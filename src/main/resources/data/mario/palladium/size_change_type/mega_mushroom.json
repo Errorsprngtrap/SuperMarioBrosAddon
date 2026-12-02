@@ -1,15 +1,15 @@
 {
-  "duration": 40,
-  "min_size": 1,
-  "max_size": 14,
-  "easing": "in_cubic",
-  "attributes": {
-    "minecraft:jump_strength": 1,
-    "minecraft:safe_fall_distance": 5.0,
-    "minecraft:entity_interaction_range": {
-      "scaling": 1.5,
-      "operation": "add_value"
-    }
-  },
-  "trails": []
+    "duration": 40,
+    "min_size": 1,
+    "max_size": 14,
+    "easing": "in_cubic",
+    "attributes": {
+        "minecraft:jump_strength": 1,
+        "minecraft:safe_fall_distance": 5.0,
+        "minecraft:entity_interaction_range": {
+            "scaling": 1.5,
+            "operation": "add_value"
+        }
+    },
+    "trails": []
 }

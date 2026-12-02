@@ -3,22 +3,40 @@
     "icon": "minecraft:command_block",
     "energy_bars": {
         "stamina": {
-            "max": 100,
+            "max": 1000,
             "color": "00aaff",
             "visibility": true,
             "synced_value": {
                 "type": "palladium:integer_data_attachment",
-                "attachment": "mario:mega_mushroom_energy_bar",
-                "fallback": 100
+                "attachment": "mario:mega_mushroom_energy_bar"
             }
         }
     },
     "abilities": {
         "energy_remover": {
             "type": "palladium:command",
-            "commands": [
-                "palladium data-attachment subtract entity @s mega_mushroom_energy_bar 1"
-            ]
+            "action": {
+                "commands": [
+                    "palladium data-attachment subtract entity @s mario:mega_mushroom_energy_bar 1"
+                ]
+            },
+            "last_tick_action": {
+                "type": "palladium:run_command",
+                "command": [
+                    "palladium superpower remove mario:mega_mushroom_form @s"
+                ]
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:number_comparison",
+                    "value": {
+                        "type": "palladium:integer_data_attachment",
+                        "attachment": "mario:mega_mushroom_energy_bar"
+                    },
+                    "operator": ">",
+                    "compare_to": 0
+                }
+            }
         },
         "size": {
             "type": "palladium:size",
