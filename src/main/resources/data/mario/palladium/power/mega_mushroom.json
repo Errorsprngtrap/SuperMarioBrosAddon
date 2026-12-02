@@ -8,7 +8,7 @@
             "visibility": false,
             "synced_value": {
                 "type": "palladium:integer_data_attachment",
-                "attachment": "mario:energy_bar_value",
+                "attachment": "mario:mega_mushroom_energy_bar",
                 "fallback": 100
             }
         }
@@ -19,6 +19,7 @@
             "first_tick_action": {
                 "type": "palladium:run_command",
                 "command": [
+                    "palladium data-attachment set entity @s mega_mushroom_energy_bar 100",
                     "palladium superpower add mario:mega_mushroom_form",
                     "clear @s marioaddonmod:mega_mushroom 1"
                 ]

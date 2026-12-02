@@ -1,5 +1,6 @@
 {
   "type": "palladium:integer",
-  "sync_with": "none",
+  "sync_with": "self",
+  "default": 100,
   "copy_on_death": false
 }
