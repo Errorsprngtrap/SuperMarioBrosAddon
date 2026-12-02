@@ -15,17 +15,12 @@
     "abilities": {
         "energy_remover": {
             "type": "palladium:command",
-            "action": {
-                "commands": [
-                    "palladium data-attachment subtract entity @s mario:mega_mushroom_energy_bar 1"
-                ]
-            },
-            "last_tick_action": {
-                "type": "palladium:run_command",
-                "command": [
-                    "palladium superpower remove mario:mega_mushroom_form @s"
-                ]
-            },
+            "commands": [
+                "palladium data-attachment subtract entity @s mario:mega_mushroom_energy_bar 1"
+            ],
+            "last_tick_commands": [
+                "palladium superpower remove mario:mega_mushroom_form @s"
+            ],
             "state": {
                 "enabling": {
                     "type": "palladium:number_comparison",
