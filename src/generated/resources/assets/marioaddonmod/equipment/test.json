@@ -1,0 +1,24 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "marioaddonmod:test"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "marioaddonmod:test"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "marioaddonmod:test"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "marioaddonmod:test"
+      }
+    ]
+  }
+}

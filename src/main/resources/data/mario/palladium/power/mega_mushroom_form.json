@@ -1,0 +1,46 @@
+{
+  "name": "MegaMushroom",
+  "icon": "minecraft:command_block",
+  "energy_bars": {
+    "stamina": {
+      "max": 100,
+      "color": "00aaff",
+      "visibility": true,
+      "synced_value": {
+        "type": "palladium:integer_data_attachment",
+        "attachment": "mario:energy_bar_value",
+        "fallback": 100
+      }
+    }
+  },
+  "abilities": {
+    "size": {
+      "type": "palladium:size",
+      "size": 14,
+      "size_change_type": "mario:mega_mushroom"
+    },
+    "guard": {
+      "type": "palladium:guard",
+      "guard_threshold": 40,
+      "break_damage": 8,
+      "break_lockout": "40s",
+      "recovery_rate": 90,
+      "knockback_strength": 0,
+      "state": {
+        "unlocking": {
+          "type": "palladium:not",
+          "conditions": {
+            "type": "palladium:guard_broken",
+            "ability": "guard"
+          }
+        },
+        "enabling": {
+          "type": "palladium:key_bind",
+          "behaviour": "held",
+          "time": "5s",
+          "cooldown": "8s"
+        }
+      }
+    }
+  }
+}

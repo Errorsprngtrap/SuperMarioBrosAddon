@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "marioaddonmod:block/test_block"
+    }
+  }
+}

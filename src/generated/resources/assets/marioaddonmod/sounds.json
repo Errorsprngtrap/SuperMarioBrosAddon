@@ -1,0 +1,8 @@
+{
+  "cubemob_hurt": {
+    "sounds": [
+      "marioaddonmod:cubemob_hurt_1"
+    ],
+    "subtitle": "sounds.templatemod.cubemob_hurt"
+  }
+}

@@ -1,0 +1,11 @@
+// 26.1.2	2026-12-01T12:14:12.6658309	Tags for minecraft:item mod id marioaddonmod
+98b34f87b9b25be445dd4c45b57ed1b4e12e49b0 data/minecraft/tags/item/axes.json
+bd1c3a2c079ad5bec499d3e91cb329b3706fb576 data/minecraft/tags/item/chest_armor.json
+973f3b55fe6e4895a901d899538845168ce2c66e data/minecraft/tags/item/foot_armor.json
+a5d53381791c667fa663648678605ba20b908b44 data/minecraft/tags/item/head_armor.json
+5da5067b4c1eec09aef1b8a78bc4a49588094562 data/minecraft/tags/item/hoes.json
+39386e99f037233c11752d9ab6ac2ff02f58a258 data/minecraft/tags/item/leg_armor.json
+a7c1022d3bdf40308b960e0d8f4e82e345477931 data/minecraft/tags/item/pickaxes.json
+e4372070ca39378bf9f1241784a1d9048c6cec48 data/minecraft/tags/item/shovels.json
+e8d2c1a2b2d8018b9f658954523f785f1cea74df data/minecraft/tags/item/spears.json
+031e5e7e924787d640057a7986932c0231dfa026 data/minecraft/tags/item/swords.json

@@ -1,0 +1,8 @@
+{
+  "remove": [
+    "#marioaddonmod:need_test_tool"
+  ],
+  "values": [
+    "#minecraft:incorrect_for_iron_tool"
+  ]
+}
