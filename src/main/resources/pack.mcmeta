@@ -1,0 +1,15 @@
+{
+  "addonpack": {
+    "id": "my_pack",
+    "version": "1.0.0",
+    "description": "<small description>",
+    "min_format": [2, 0],
+    "max_format": [2, 0]
+  },
+  "features": {
+    "enabled": [
+      "palladium:mechanic/tailoring",
+      "palladium:worldgen/ruined_multiverse_portals"
+    ]
+  }
+}
