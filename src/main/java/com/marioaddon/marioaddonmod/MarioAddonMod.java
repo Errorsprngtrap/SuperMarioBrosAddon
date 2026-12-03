@@ -1,5 +1,6 @@
 package com.marioaddon.marioaddonmod;
 
+import com.marioaddon.marioaddonmod.CustomAbilities.ModAbilities;
 import com.marioaddon.marioaddonmod.attachmenttype.ModAttachmentType;
 import com.marioaddon.marioaddonmod.block.ModBlocks;
 import com.marioaddon.marioaddonmod.component.ModDataComponentTypes;
@@ -59,7 +60,7 @@ public class MarioAddonMod {
 
         ModParticles.register(modEventBus);
 
-        AbilitySerializers.ABILITIES.register(modEventBus);
+        ModAbilities.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

@@ -60,6 +60,18 @@
                     "cooldown": "8s"
                 }
             }
+        },
+        "shockwave": {
+            "type": "marioaddonmod:shockwve",
+            "range": 5,
+            "damage": 2,
+            "state" : {
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "activation",
+                    "cooldown": 40
+                }
+            }
         }
     }
 }

@@ -1,0 +1,23 @@
+package com.marioaddon.marioaddonmod.CustomAbilities;
+
+import com.marioaddon.marioaddonmod.CustomAbilities.Abilities.ShockwaveAbility;
+import com.marioaddon.marioaddonmod.MarioAddonMod;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.threetag.palladium.power.ability.AbilitySerializer;
+import net.threetag.palladium.registry.PalladiumRegistryKeys;
+
+public class ModAbilities {
+    public static final DeferredRegister<AbilitySerializer<?>> ABILITIES = DeferredRegister.create(
+            PalladiumRegistryKeys.ABILITY_SERIALIZER, MarioAddonMod.MOD_ID);
+
+    public static final DeferredHolder<AbilitySerializer<?>, ShockwaveAbility.Serializer> SHOCKWAVE = ABILITIES.register(
+            "shockwve", ShockwaveAbility.Serializer::new
+    );
+
+    public static void register(IEventBus eventBus) {
+        ABILITIES.register(eventBus);
+    }
+
+}
