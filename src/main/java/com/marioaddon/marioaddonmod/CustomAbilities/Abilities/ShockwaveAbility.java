@@ -1,10 +1,12 @@
 package com.marioaddon.marioaddonmod.CustomAbilities.Abilities;
 
+import com.marioaddon.marioaddonmod.Config;
 import com.marioaddon.marioaddonmod.CustomAbilities.ModAbilities;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -59,6 +61,11 @@ public class ShockwaveAbility extends Ability {
             );
 
             AABB ZoneDamage = attackingBoundingBox.inflate(attackingBoundingBox.getXsize() * this.range.get(context),0,attackingBoundingBox.getZsize() * this.range.get(context));
+
+            if (Config.DEBUG.getAsBoolean()) {
+                Gizmos.cuboid(ZoneDamage, GizmoStyle.stroke(0xFFFF0000))
+                        .persistForMillis(1000);
+            }
 
             List<LivingEntity> entities = entity.level().getEntitiesOfClass(LivingEntity.class, ZoneDamage, (e) -> e != entity && e.isAlive());
 
