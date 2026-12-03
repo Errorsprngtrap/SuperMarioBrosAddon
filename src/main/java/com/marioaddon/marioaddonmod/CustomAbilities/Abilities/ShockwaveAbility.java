@@ -5,16 +5,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.server.MinecraftServer;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
 import net.threetag.palladium.documentation.CodecDocumentationBuilder;
 import net.threetag.palladium.logic.context.DataContext;
 import net.threetag.palladium.logic.value.holder.FloatValueHolder;
@@ -29,17 +24,20 @@ public class ShockwaveAbility extends Ability {
             instance) ->
             instance.group(PalladiumCodecs.POSITIVE_FLOAT_DYNAMIC.optionalFieldOf("range", new FloatValueHolder(32.0F)).forGetter((a) -> a.range),
                             Codec.FLOAT.optionalFieldOf("damage",1.0F).forGetter((a) -> a.damage),
+                            Codec.FLOAT.optionalFieldOf("power",1.0F).forGetter((a) -> a.power),
                             propertiesCodec(), stateCodec(), energyBarUsagesCodec())
                     .apply(instance, ShockwaveAbility::new));
 
     public final FloatValueHolder range;
     public final float damage;
+    public final float power;
 
 
-    public ShockwaveAbility(FloatValueHolder range,float damage, AbilityProperties properties, AbilityStateManager stateManager, List<EnergyBarUsage> energyBarUsages) {
+    public ShockwaveAbility(FloatValueHolder range,float damage,float power, AbilityProperties properties, AbilityStateManager stateManager, List<EnergyBarUsage> energyBarUsages) {
         super(properties, stateManager, energyBarUsages);
         this.range = range;
         this.damage = damage;
+        this.power = power;
     }
 
     @Override
@@ -62,11 +60,12 @@ public class ShockwaveAbility extends Ability {
 
             AABB ZoneDamage = attackingBoundingBox.inflate(attackingBoundingBox.getXsize() * this.range.get(context),0,attackingBoundingBox.getZsize() * this.range.get(context));
 
-            List<LivingEntity> entities = entity.level().getEntitiesOfClass(LivingEntity.class, ZoneDamage);
-
+            List<LivingEntity> entities = entity.level().getEntitiesOfClass(LivingEntity.class, ZoneDamage, (e) -> e != entity && e.isAlive());
 
             for (LivingEntity touchedEntity : entities) {
+                Vec3 push = PushAbility.Mode.VERTICAL.getVector(entity,touchedEntity,this.power);
                 touchedEntity.hurtServer(server,entity.damageSources().generic(),this.damage);
+                touchedEntity.setDeltaMovement(touchedEntity.getDeltaMovement().add(push));
                 result = true;
             }
 
@@ -93,8 +92,9 @@ public class ShockwaveAbility extends Ability {
             builder.setDescription("WIP")
                     .addOptional("range", TYPE_FLOAT_VALUE, "wip range", 32.0F)
                     .addOptional("damage", TYPE_FLOAT, "wip damages", 32.0F)
+                    .addOptional("power", TYPE_FLOAT, "wip damages", 32.0F)
                     .addExampleObject(new ShockwaveAbility(new FloatValueHolder(5.0F),
-                            0.0F,
+                            0.0F,0.0F,
                             AbilityProperties.BASIC, AbilityStateManager.EMPTY, List.of())
                     );
         }
