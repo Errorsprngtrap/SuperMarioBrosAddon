@@ -1,0 +1,28 @@
+[
+  {
+    "spacing": 0.1,
+    "anchor": "right_arm",
+    "offset": [0, -10, 0],
+    "requires_movement": false,
+    "renderer": {
+      "type": "palladium:gradient",
+      "color": "#ff0000",
+      "opacity": 0.7,
+      "orientation": "vertical",
+      "offset": 0.1
+    }
+  },
+  {
+    "spacing": 0.1,
+    "anchor": "left_arm",
+    "offset": [0, -10, 0],
+    "requires_movement": false,
+    "renderer": {
+      "type": "palladium:gradient",
+      "color": "#ff0000",
+      "opacity": 0.7,
+      "orientation": "vertical",
+      "offset": 0.1
+    }
+  }
+]
