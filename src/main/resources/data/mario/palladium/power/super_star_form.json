@@ -62,7 +62,7 @@
                 }
             }
         },
-        "invisibility" : {
+        "invincibility" : {
             "type": "marioaddonmod:invulnerability"
         }
     }

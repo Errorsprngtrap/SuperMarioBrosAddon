@@ -1,0 +1,15 @@
+[
+    {
+        "spacing": 3,
+        "requires_movement": false,
+        "renderer": {
+          "type": "palladium:after_image",
+          "color" : [0, 0, 200],
+          "opacity": 1,
+          "flat_color": true,
+          "edges": false,
+          "blur_layers": 2,
+          "blur_scale" : 0.5
+        }
+    }
+]

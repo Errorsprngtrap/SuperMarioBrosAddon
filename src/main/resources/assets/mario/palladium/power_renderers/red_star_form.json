@@ -1,8 +1,8 @@
 {
-  "trails": {
-    "mario:red_star_trails": {
-      "type": "palladium:ability_enabled",
-      "ability": "fly_dummy"
+    "trails": {
+        "mario:red_star_trails": {
+            "type": "palladium:ability_enabled",
+            "ability": "fly_dummy"
+        }
     }
-  }
 }
