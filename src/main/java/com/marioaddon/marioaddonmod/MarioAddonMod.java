@@ -12,9 +12,6 @@ import com.marioaddon.marioaddonmod.menu.ModMenuTypes;
 import com.marioaddon.marioaddonmod.particles.ModParticles;
 import com.marioaddon.marioaddonmod.potion.ModPotion;
 import com.marioaddon.marioaddonmod.sound.ModSounds;
-import net.threetag.palladium.entity.sizechange.SizeModifierSource;
-import net.threetag.palladium.power.ability.Ability;
-import net.threetag.palladium.power.ability.AbilitySerializers;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;

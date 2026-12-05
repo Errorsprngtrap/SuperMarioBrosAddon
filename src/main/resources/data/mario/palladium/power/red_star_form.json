@@ -1,0 +1,64 @@
+{
+    "name": "Red Star Form",
+    "icon": "minecraft:command_block",
+    "persistent_data": true,
+    "energy_bars": {
+        "stamina": {
+            "max": 1000,
+            "color": "00aaff",
+            "visibility": true,
+            "synced_value": {
+                "type": "palladium:integer_data_attachment",
+                "attachment": "mario:red_star_energy_bar"
+            }
+        }
+    },
+    "abilities": {
+        "energy_remover": {
+            "type": "palladium:command",
+            "commands": [
+                "palladium data-attachment subtract entity @s mario:red_star_energy_bar 1"
+            ],
+            "state": {
+                "enabling": {
+                    "type": "palladium:number_comparison",
+                    "value": {
+                        "type": "palladium:integer_data_attachment",
+                        "attachment": "mario:red_star_energy_bar"
+                    },
+                    "operator": ">",
+                    "compare_to": 0
+                }
+            }
+        },
+        "detransform": {
+            "type": "palladium:command",
+            "first_tick_commands": [
+                "palladium superpower remove mario:red_star_form @s"
+            ],
+            "state": {
+                "enabling": {
+                    "type": "palladium:number_comparison",
+                    "value": {
+                        "type": "palladium:integer_data_attachment",
+                        "attachment": "mario:red_star_energy_bar"
+                    },
+                    "operator": "<",
+                    "compare_to": 1
+                }
+            }
+        },
+        "fly": {
+            "type": "palladium:flight"
+        },
+        "fly_dummy": {
+            "type": "palladium:dummy",
+            "state": {
+                "enabling": {
+                    "type": "palladium:flying"
+                }
+            }
+        }
+
+    }
+}

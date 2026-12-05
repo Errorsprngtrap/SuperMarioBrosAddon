@@ -55,7 +55,11 @@ public class ModCreativeTabs {
             () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.MEGA_MUSHROOM.get()))
                     .title(Component.translatable("creativetabs.templatemod.test_tab"))
                     .displayItems((itemDisplayParameters, output) -> {
+                        output.accept(ModItems.SUPER_MUSHROOM);
                         output.accept(ModItems.MEGA_MUSHROOM);
+                        output.accept(ModItems.SUPER_STAR);
+                        output.accept(ModItems.RED_STAR);
+
                     })
                     .build()
     );

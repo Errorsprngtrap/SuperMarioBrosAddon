@@ -1,6 +1,7 @@
 {
     "name": "MegaMushroom Form",
     "icon": "minecraft:command_block",
+    "persistent_data": true,
     "energy_bars": {
         "stamina": {
             "max": 1000,
@@ -14,25 +15,39 @@
     },
     "abilities": {
         "energy_remover": {
-            "type": "palladium:command",
-            "commands": [
-                "palladium data-attachment subtract entity @s mario:mega_mushroom_energy_bar 1"
-            ],
-            "last_tick_commands": [
-                "palladium superpower remove mario:mega_mushroom_form @s"
-            ],
-            "state": {
-                "enabling": {
-                    "type": "palladium:number_comparison",
-                    "value": {
-                        "type": "palladium:integer_data_attachment",
-                        "attachment": "mario:mega_mushroom_energy_bar"
-                    },
-                    "operator": ">",
-                    "compare_to": 0
-                }
+        "type": "palladium:command",
+        "commands": [
+            "palladium data-attachment subtract entity @s mario:mega_mushroom_energy_bar 1"
+        ],
+        "state": {
+            "enabling": {
+                "type": "palladium:number_comparison",
+                "value": {
+                    "type": "palladium:integer_data_attachment",
+                    "attachment": "mario:mega_mushroom_energy_bar"
+                },
+                "operator": ">",
+                "compare_to": 0
             }
-        },
+        }
+    },
+    "detransform": {
+        "type": "palladium:command",
+        "first_tick_commands": [
+            "palladium superpower remove mario:mega_mushroom_form @s"
+        ],
+        "state": {
+            "enabling": {
+                "type": "palladium:number_comparison",
+                "value": {
+                    "type": "palladium:integer_data_attachment",
+                    "attachment": "mario:mega_mushroom_energy_bar"
+                },
+                "operator": "<",
+                "compare_to": 1
+            }
+        }
+    },
         "size": {
             "type": "palladium:size",
             "size": 14,
@@ -63,8 +78,8 @@
         },
         "shockwave": {
             "type": "marioaddonmod:shockwve",
-            "range": 5,
-            "damage": 2,
+            "range": 1.25,
+            "damage": 5,
             "state" : {
                 "enabling": {
                     "type": "palladium:key_bind",

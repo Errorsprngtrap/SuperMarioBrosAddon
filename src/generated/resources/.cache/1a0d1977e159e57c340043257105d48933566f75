@@ -1,10 +1,13 @@
-// 26.1.2	2026-12-01T22:41:09.1233978	Model Definitions - marioaddonmod
+// 26.1.2	2026-12-05T10:51:41.1218074	Model Definitions - marioaddonmod
 9edbbd116766e90660b1db9c1ed2df13d7f4a276 assets/marioaddonmod/blockstates/test_block.json
 ec832ecd685a3e01b62824ae83206821f4b02ae5 assets/marioaddonmod/items/cuibemob_spawn_egg.json
 7bdea809ac9aca30ad01bb39cfbe1edf307f1028 assets/marioaddonmod/items/girffe_spawn_egg.json
 ccc0d57fff606fa069910dddadd4647237559c98 assets/marioaddonmod/items/mega_mushroom.json
 d615cec25d1ee03f2c523cff5ecbcc21f8663dc9 assets/marioaddonmod/items/puffball_spawn_egg.json
+530b6a08b23d83e6ca29aafd456d6750770c7dd1 assets/marioaddonmod/items/red_star.json
 6a148753e8fb185b1984b7752face601d9999287 assets/marioaddonmod/items/rock.json
+37cb745ecbe14478f6749e7a0f0ea784c585ffbf assets/marioaddonmod/items/super_mushroom.json
+de8d260d318e7317e62fa561a78ca5307c7762f7 assets/marioaddonmod/items/super_star.json
 3f219ba6584c3a0eeddbb463199730019d4fdd78 assets/marioaddonmod/items/test_axe.json
 72d9cbd1195b8f5cfa5d08d6b798cdf1257b1841 assets/marioaddonmod/items/test_block.json
 25c266c2169900f9dfd692bae2e9e55c15a4892d assets/marioaddonmod/items/test_boots.json
@@ -26,6 +29,9 @@ eb0b2cdc66fb7be50c6a53b4ad09f44d82a7dc2b assets/marioaddonmod/items/test_shovel.
 450603919dcccfbaff273edbeae1d3663a55ccfe assets/marioaddonmod/models/item/girffe_spawn_egg.json
 c7e2b030ad76ee4527fd8758b1f92df03632a9e1 assets/marioaddonmod/models/item/mega_mushroom.json
 207ad7a89bac6fdf0e08a99d93b3c8f32963906c assets/marioaddonmod/models/item/puffball_spawn_egg.json
+c08cce6df395055cfff3d9e626dbdc72c4ae666a assets/marioaddonmod/models/item/red_star.json
+f534edffb25bf3b03548dd76bf5d24ddf6ad23af assets/marioaddonmod/models/item/super_mushroom.json
+bce9c039f364522fb8d38ae210c14ec6213892ea assets/marioaddonmod/models/item/super_star.json
 30218a6c7d1047b19aac8ddc8a90450a5350dc13 assets/marioaddonmod/models/item/test_axe.json
 108f188337db9ab2a63cf7a62a58799758005cc9 assets/marioaddonmod/models/item/test_boots.json
 617f4fd47608acfb3e3dbbd17d8e5f15fab53fc1 assets/marioaddonmod/models/item/test_boots_amethyst_trim.json

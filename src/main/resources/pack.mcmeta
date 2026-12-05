@@ -1,6 +1,6 @@
 {
   "addonpack": {
-    "id": "my_pack",
+    "id": "super_mario",
     "version": "1.0.0",
     "description": "<small description>",
     "min_format": [2, 0],

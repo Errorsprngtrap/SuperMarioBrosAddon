@@ -1,0 +1,32 @@
+{
+    "name": "Super Mushroom Form",
+    "icon": "minecraft:command_block",
+    "persistent_data": true,
+    "abilities": {
+        "stats": {
+            "type": "palladium:attribute_modifier",
+            "modifiers": [
+                {
+                    "attribute": "minecraft:movement_speed",
+                    "amount": 1.5,
+                    "operation": "add_multiplied_base"
+                },
+                {
+                    "attribute": "minecraft:jump_strength",
+                    "amount": 1.5,
+                    "operation": "add_multiplied_base"
+                },
+                {
+                    "attribute": "minecraft:max_health",
+                    "amount": 6,
+                    "operation": "add_multiplied_base"
+                },
+                {
+                    "attribute": "minecraft:safe_fall_distance",
+                    "amount": 6,
+                    "operation": "add_value"
+                }
+            ]
+        }
+    }
+}

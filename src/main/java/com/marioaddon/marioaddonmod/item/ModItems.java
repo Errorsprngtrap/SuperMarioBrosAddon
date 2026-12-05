@@ -27,6 +27,9 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MarioAddonMod.MOD_ID);
 
     public static final ResourceKey<Power> MEGA_MUSHROOM_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "mega_mushroom"));
+    public static final ResourceKey<Power> SUPER_MUSHROOM_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "super_mushroom"));
+    public static final ResourceKey<Power> SUPER_STAR_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "super_star"));
+    public static final ResourceKey<Power> RED_STAR_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "red_star"));
 
     public static final DeferredItem<Item> TEST_ITEM = ITEMS.registerSimpleItem(
             "test_item",
@@ -38,6 +41,36 @@ public class ModItems {
             Item::new, properties -> {
                 PalladiumItemComponents.powers()
                         .add(EquipmentSlot.MAINHAND,MEGA_MUSHROOM_KEY)
+                        .applyTo(properties);
+
+                return properties.stacksTo(1);
+            });
+
+    public static final DeferredItem<Item> SUPER_MUSHROOM = ITEMS.registerItem(
+            "super_mushroom",
+            Item::new, properties -> {
+                PalladiumItemComponents.powers()
+                        .add(EquipmentSlot.MAINHAND,SUPER_MUSHROOM_KEY)
+                        .applyTo(properties);
+
+                return properties.stacksTo(1);
+            });
+
+    public static final DeferredItem<Item> SUPER_STAR = ITEMS.registerItem(
+            "super_star",
+            Item::new, properties -> {
+                PalladiumItemComponents.powers()
+                        .add(EquipmentSlot.MAINHAND,SUPER_STAR_KEY)
+                        .applyTo(properties);
+
+                return properties.stacksTo(1);
+            });
+
+    public static final DeferredItem<Item> RED_STAR = ITEMS.registerItem(
+            "red_star",
+            Item::new, properties -> {
+                PalladiumItemComponents.powers()
+                        .add(EquipmentSlot.MAINHAND,RED_STAR_KEY)
                         .applyTo(properties);
 
                 return properties.stacksTo(1);

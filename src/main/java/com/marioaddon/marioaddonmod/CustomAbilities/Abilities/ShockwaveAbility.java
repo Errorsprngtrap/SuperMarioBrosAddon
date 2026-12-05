@@ -44,42 +44,36 @@ public class ShockwaveAbility extends Ability {
 
     @Override
     public boolean tick(LivingEntity entity, AbilityInstance<?> abilityInstance, boolean enabled) {
-        if (enabled && !entity.level().isClientSide() && entity.level() instanceof ServerLevel serverLevel) {
-            ServerLevel server = serverLevel;
-
+        if (enabled) {
             DataContext context = DataContext.forAbility(entity, abilityInstance);
-
-            boolean result = false;
-
             AABB playerBoundingBox = entity.getBoundingBox();
-
             double height = playerBoundingBox.getYsize();
 
             AABB attackingBoundingBox = new AABB(
                     playerBoundingBox.minX, playerBoundingBox.minY, playerBoundingBox.minZ,
-                    playerBoundingBox.maxX, playerBoundingBox.minY + ( height * 0.3 ), playerBoundingBox.maxZ
+                    playerBoundingBox.maxX, playerBoundingBox.minY + (height * 0.3), playerBoundingBox.maxZ
             );
 
-            AABB ZoneDamage = attackingBoundingBox.inflate(attackingBoundingBox.getXsize() * this.range.get(context),0,attackingBoundingBox.getZsize() * this.range.get(context));
+            AABB ZoneDamage = attackingBoundingBox.inflate(attackingBoundingBox.getXsize() * this.range.get(context), 0, attackingBoundingBox.getZsize() * this.range.get(context));
 
-            if (Config.DEBUG.getAsBoolean()) {
-                Gizmos.cuboid(ZoneDamage, GizmoStyle.stroke(0xFFFF0000))
-                        .persistForMillis(1000);
+            if (entity.level().isClientSide()) {
+                if (Config.DEBUG.getAsBoolean()) {
+                    Gizmos.cuboid(ZoneDamage, GizmoStyle.stroke(0xFFFF0000))
+                            .persistForMillis(1000);
+                }
+            } else if (!entity.level().isClientSide() && entity.level() instanceof ServerLevel serverLevel) {
+                ServerLevel server = serverLevel;
+
+                List<LivingEntity> entities = entity.level().getEntitiesOfClass(LivingEntity.class, ZoneDamage, (e) -> e != entity && e.isAlive());
+
+                for (LivingEntity touchedEntity : entities) {
+                    Vec3 push = PushAbility.Mode.VERTICAL.getVector(entity, touchedEntity, this.power);
+                    touchedEntity.hurtServer(server, entity.damageSources().generic(), this.damage);
+                    touchedEntity.setDeltaMovement(touchedEntity.getDeltaMovement().add(push));
+                }
             }
-
-            List<LivingEntity> entities = entity.level().getEntitiesOfClass(LivingEntity.class, ZoneDamage, (e) -> e != entity && e.isAlive());
-
-            for (LivingEntity touchedEntity : entities) {
-                Vec3 push = PushAbility.Mode.VERTICAL.getVector(entity,touchedEntity,this.power);
-                touchedEntity.hurtServer(server,entity.damageSources().generic(),this.damage);
-                touchedEntity.setDeltaMovement(touchedEntity.getDeltaMovement().add(push));
-                result = true;
-            }
-
-            return result;
-        }else {
-            return false;
         }
+        return super.tick(entity, abilityInstance, enabled);
     }
 
     @Override

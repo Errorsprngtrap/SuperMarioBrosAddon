@@ -1,6 +1,8 @@
 package com.marioaddon.marioaddonmod.event;
 
+import com.marioaddon.marioaddonmod.CustomAbilities.ModAbilities;
 import com.marioaddon.marioaddonmod.MarioAddonMod;
+import com.marioaddon.marioaddonmod.datagen.ModDamageTypeTagProvider;
 import com.marioaddon.marioaddonmod.entity.ModEntities;
 import com.marioaddon.marioaddonmod.entity.custom.CubeMobEntity;
 import com.marioaddon.marioaddonmod.entity.custom.GiraffeEntity;
@@ -8,6 +10,8 @@ import com.marioaddon.marioaddonmod.entity.custom.PuffBallEntity;
 import com.marioaddon.marioaddonmod.entity.custom.WarTurtleEntity;
 import com.marioaddon.marioaddonmod.item.ModItems;
 import com.marioaddon.marioaddonmod.potion.ModPotion;
+import com.marioaddon.marioaddonmod.tags.ModTags;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.item.alchemy.Potions;
@@ -17,6 +21,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.threetag.palladium.power.PowerUtil;
+import net.threetag.palladium.power.SuperpowerUtil;
+import net.threetag.palladium.power.ability.AbilityUtil;
 
 @EventBusSubscriber(modid = MarioAddonMod.MOD_ID)
 public class ModEvents {
@@ -41,4 +51,35 @@ public class ModEvents {
     }
 
 
+    @SubscribeEvent
+    public static void registerDamageTaken(LivingDamageEvent.Post event) {
+        LivingEntity livingEntity = event.getEntity();
+        if (!livingEntity.level().isClientSide() && event.getInflictedDamage() > 3.0F){
+            System.out.print("entered");
+            SuperpowerUtil.removeSuperpower(livingEntity,power ->
+                    power.unwrapKey().orElseThrow().identifier().toString().equals("mario:super_mushroom_form"));
+        }
+    }
+
+    @SubscribeEvent
+    public static void registerDeath(LivingDeathEvent event) {
+        LivingEntity livingEntity = event.getEntity();
+        if (!livingEntity.level().isClientSide()){
+            SuperpowerUtil.removeSuperpower(livingEntity,power ->
+                    power.unwrapKey().orElseThrow().identifier().getNamespace().equals("mario"));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        LivingEntity entity = event.getEntity();
+
+        if (event.getSource().is(ModTags.Damages.STAR_NOT_IMMUNE)){
+            return;
+        }
+
+        if(AbilityUtil.isTypeEnabled(entity, ModAbilities.INVULNERABILITY.get())){
+            event.setCanceled(true);
+        }
+    }
 }
