@@ -16,22 +16,21 @@
             "offset": 0.2
         }
     },
-
-  {
-    "spacing": 0.005,
-    "anchor": "left_arm",
-    "offset": [
-      0,
-      -10,
-      0
-    ],
-    "requires_movement": false,
-    "renderer": {
-      "type": "palladium:gradient",
-      "color": "#ff0000",
-      "opacity": 0.7,
-      "orientation": "horizontal",
-      "offset": 0.2
+    {
+        "spacing": 0.005,
+        "anchor": "left_arm",
+        "offset": [
+            0,
+            -10,
+            0
+        ],
+        "requires_movement": false,
+        "renderer": {
+            "type": "palladium:gradient",
+            "color": "#ff0000",
+            "opacity": 0.7,
+            "orientation": "horizontal",
+            "offset": 0.2
+        }
     }
-  }
 ]

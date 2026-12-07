@@ -1,0 +1,42 @@
+{
+    "name": "Mini Mushroom Form",
+    "icon": "minecraft:command_block",
+    "persistent_data": true,
+    "abilities": {
+        "size": {
+            "type": "palladium:size",
+            "size": 0.25,
+            "size_change_type": "mario:mini_mushroom"
+        },
+        "stats": {
+            "type": "palladium:attribute_modifier",
+            "modifiers": [
+                {
+                    "attribute": "minecraft:movement_speed",
+                    "amount": 4,
+                    "operation": "add_multiplied_base"
+                },
+                {
+                    "attribute": "minecraft:jump_strength",
+                    "amount": 5,
+                    "operation": "add_multiplied_base"
+                },
+                {
+                    "attribute": "minecraft:safe_fall_distance",
+                    "amount": 25,
+                    "operation": "add_value"
+                },
+                {
+                    "attribute": "minecraft:entity_interaction_range",
+                    "amount": -1,
+                    "operation": "add_value"
+                },
+                {
+                    "attribute": "minecraft:max_health",
+                    "amount": -6,
+                    "operation": "add_value"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "name": "MegaMushroom",
+    "icon": "minecraft:command_block",
+    "abilities": {
+        "eat": {
+            "type": "palladium:action",
+            "first_tick_action": {
+                "type": "palladium:run_command",
+                "command": [
+                    "palladium superpower add mario:mini_mushroom_form @s",
+                    "clear @s marioaddonmod:mini_mushroom 1"
+                ]
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:mouse_click",
+                        "click_type": "right_click"
+                    },
+                    "behaviour": "activation",
+                    "cooldown": 20
+                }
+            }
+        }
+    }
+}

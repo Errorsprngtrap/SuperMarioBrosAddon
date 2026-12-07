@@ -30,6 +30,9 @@ public class ModItems {
     public static final ResourceKey<Power> SUPER_MUSHROOM_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "super_mushroom"));
     public static final ResourceKey<Power> SUPER_STAR_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "super_star"));
     public static final ResourceKey<Power> RED_STAR_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "red_star"));
+    public static final ResourceKey<Power> MINI_MUSHROOM_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "mini_mushroom"));
+    public static final ResourceKey<Power> GHOST_SHROOM_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "ghost_shroom"));
+
 
     public static final DeferredItem<Item> TEST_ITEM = ITEMS.registerSimpleItem(
             "test_item",
@@ -71,6 +74,26 @@ public class ModItems {
             Item::new, properties -> {
                 PalladiumItemComponents.powers()
                         .add(EquipmentSlot.MAINHAND,RED_STAR_KEY)
+                        .applyTo(properties);
+
+                return properties.stacksTo(1);
+            });
+
+    public static final DeferredItem<Item> MINI_MUSHROOM = ITEMS.registerItem(
+            "mini_mushroom",
+            Item::new, properties -> {
+                PalladiumItemComponents.powers()
+                        .add(EquipmentSlot.MAINHAND,MINI_MUSHROOM_KEY)
+                        .applyTo(properties);
+
+                return properties.stacksTo(1);
+            });
+
+    public static final DeferredItem<Item> GHOST_SHROOM = ITEMS.registerItem(
+            "ghost_shroom",
+            Item::new, properties -> {
+                PalladiumItemComponents.powers()
+                        .add(EquipmentSlot.MAINHAND,GHOST_SHROOM_KEY)
                         .applyTo(properties);
 
                 return properties.stacksTo(1);

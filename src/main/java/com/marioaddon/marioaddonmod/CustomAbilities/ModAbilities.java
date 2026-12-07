@@ -1,5 +1,6 @@
 package com.marioaddon.marioaddonmod.CustomAbilities;
 
+import com.marioaddon.marioaddonmod.CustomAbilities.Abilities.DamageShieldAbility;
 import com.marioaddon.marioaddonmod.CustomAbilities.Abilities.Invulnerability;
 import com.marioaddon.marioaddonmod.CustomAbilities.Abilities.ShockwaveAbility;
 import com.marioaddon.marioaddonmod.MarioAddonMod;
@@ -19,6 +20,10 @@ public class ModAbilities {
 
     public static final DeferredHolder<AbilitySerializer<?>, Invulnerability.Serializer> INVULNERABILITY = ABILITIES.register(
             "invulnerability", Invulnerability.Serializer::new
+    );
+
+    public static final DeferredHolder<AbilitySerializer<?>, DamageShieldAbility.Serializer> DAMAGE_SHIELD = ABILITIES.register(
+            "damage_shield", DamageShieldAbility.Serializer::new
     );
 
     public static void register(IEventBus eventBus) {

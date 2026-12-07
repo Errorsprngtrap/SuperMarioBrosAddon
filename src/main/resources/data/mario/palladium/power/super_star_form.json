@@ -64,6 +64,11 @@
         },
         "invincibility" : {
             "type": "marioaddonmod:invulnerability"
+        },
+        "shield" : {
+            "type": "marioaddonmod:damage_shield",
+            "radius": 1.01,
+            "damage": 4
         }
     }
 }

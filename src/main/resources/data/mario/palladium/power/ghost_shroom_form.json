@@ -1,0 +1,8 @@
+{
+    "name": "Ghost shroom Form",
+    "icon": "minecraft:command_block",
+    "persistent_data": true,
+    "abilities": {
+
+    }
+}

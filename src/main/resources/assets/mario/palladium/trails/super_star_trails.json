@@ -4,7 +4,9 @@
         "requires_movement": false,
         "renderer": {
           "type": "palladium:after_image",
-          "color" : [0, 0, 200],
+          "color" :  ["math.sin(palladium.tick_count * 20) * 127 + 128",
+          "math.sin(palladium.tick_count * 20 + 120) * 127 + 128",
+          "math.sin(palladium.tick_count * 20 + 240) * 127 + 128"],
           "opacity": 1,
           "flat_color": true,
           "edges": false,

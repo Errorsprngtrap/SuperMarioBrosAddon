@@ -59,6 +59,9 @@ public class ModCreativeTabs {
                         output.accept(ModItems.MEGA_MUSHROOM);
                         output.accept(ModItems.SUPER_STAR);
                         output.accept(ModItems.RED_STAR);
+                        output.accept(ModItems.MINI_MUSHROOM);
+                        output.accept(ModItems.GHOST_SHROOM);
+
 
                     })
                     .build()

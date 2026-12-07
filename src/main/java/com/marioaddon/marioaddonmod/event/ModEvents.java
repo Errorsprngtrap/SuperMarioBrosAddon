@@ -54,10 +54,18 @@ public class ModEvents {
     @SubscribeEvent
     public static void registerDamageTaken(LivingDamageEvent.Post event) {
         LivingEntity livingEntity = event.getEntity();
-        if (!livingEntity.level().isClientSide() && event.getInflictedDamage() > 3.0F){
-            System.out.print("entered");
-            SuperpowerUtil.removeSuperpower(livingEntity,power ->
-                    power.unwrapKey().orElseThrow().identifier().toString().equals("mario:super_mushroom_form"));
+        if (!livingEntity.level().isClientSide()){
+            if(event.getInflictedDamage() > 3.0F) {
+                SuperpowerUtil.removeSuperpower(livingEntity,power ->
+                        power.unwrapKey().orElseThrow().identifier().toString().equals("mario:super_mushroom_form"));
+
+                SuperpowerUtil.removeSuperpower(livingEntity,power ->
+                        power.unwrapKey().orElseThrow().identifier().toString().equals("mario:red_star_form"));
+
+                SuperpowerUtil.removeSuperpower(livingEntity,power ->
+                        power.unwrapKey().orElseThrow().identifier().toString().equals("mario:mini_mushroom_form"));
+
+            }
         }
     }
 
@@ -74,12 +82,12 @@ public class ModEvents {
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         LivingEntity entity = event.getEntity();
 
-        if (event.getSource().is(ModTags.Damages.STAR_NOT_IMMUNE)){
-            return;
-        }
-
         if(AbilityUtil.isTypeEnabled(entity, ModAbilities.INVULNERABILITY.get())){
+            if (event.getSource().is(ModTags.Damages.STAR_NOT_IMMUNE)){
+                return;
+            }
             event.setCanceled(true);
         }
+
     }
 }
