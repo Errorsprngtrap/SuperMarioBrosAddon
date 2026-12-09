@@ -3,6 +3,26 @@
     "icon": "minecraft:command_block",
     "persistent_data": true,
     "abilities": {
+        "projectile": {
+            "type": "palladium:projectile",
+            "entity_type": "marioaddonmod:ball",
+            "inaccuracy": 0.2,
+            "velocity": 2,
+            "swinging_arm": "both",
+            "ignore_player_movement": true,
+            "offset": [
+                0,
+                0,
+                0
+            ],
+            "state" : {
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "activation",
+                    "cooldown": 40
+                }
+            }
+        }
 
     }
 }

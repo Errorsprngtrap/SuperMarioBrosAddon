@@ -6,6 +6,7 @@ import com.marioaddon.marioaddonmod.entity.client.CubeMob.CubeMobRenderer;
 import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeModel;
 import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeRenderer;
 import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeSaddleModel;
+import com.marioaddon.marioaddonmod.entity.client.MarioBall.BallRenderer;
 import com.marioaddon.marioaddonmod.entity.client.ModModelLayerLocations;
 import com.marioaddon.marioaddonmod.entity.client.PuffBall.PuffBallModel;
 import com.marioaddon.marioaddonmod.entity.client.PuffBall.PuffBallRenderer;
@@ -58,7 +59,7 @@ public class MarioAddonModClient {
         EntityRenderers.register(ModEntities.GIRAFFE.get(), GiraffeRenderer::new);
 
         EntityRenderers.register(ModEntities.ROCK.get(), RockRenderer::new);
-        EntityRenderers.register(ModEntities.BALL.get(), RockRenderer::new);
+        EntityRenderers.register(ModEntities.BALL.get(), BallRenderer::new);
 
     }
 
