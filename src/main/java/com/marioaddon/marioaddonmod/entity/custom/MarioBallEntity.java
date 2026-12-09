@@ -22,6 +22,8 @@ public class MarioBallEntity extends ThrowableProjectile {
 
         if (this.bounceAmount > 0) {
             System.out.print("bounced");
+            System.out.print(this.bounceAmount);
+            System.out.print(this.position());
             this.bounceAmount -= 1;
             this.addDeltaMovement(new Vec3(0,0.5,0));
         }else {
