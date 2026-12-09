@@ -1,5 +1,6 @@
 package com.marioaddon.marioaddonmod.entity.custom;
 
+import net.minecraft.core.Direction;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
@@ -9,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class MarioBallEntity extends ThrowableProjectile {
     private int bounceAmount = 2;
+    private float bouncePower = 0.2F;
 
 
     public MarioBallEntity(EntityType<? extends ThrowableProjectile> type, Level level) {
@@ -21,11 +23,13 @@ public class MarioBallEntity extends ThrowableProjectile {
         System.out.print("touched");
 
         if (this.bounceAmount > 0) {
-            System.out.print("bounced");
-            System.out.print(this.bounceAmount);
-            System.out.print(this.position());
-            this.bounceAmount -= 1;
-            this.addDeltaMovement(new Vec3(0,0.5,0));
+            if (hitResult.getDirection() == Direction.UP) {
+                Vec3 vSpeed = this.getDeltaMovement();
+                this.setDeltaMovement(vSpeed.x,bouncePower * bounceAmount,vSpeed.z);
+                this.bounceAmount -= 1;
+            } else {
+                this.discard();
+            }
         }else {
             this.discard();
         }
