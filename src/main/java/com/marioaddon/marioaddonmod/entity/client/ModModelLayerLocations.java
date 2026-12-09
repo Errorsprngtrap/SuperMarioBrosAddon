@@ -25,4 +25,7 @@ public class ModModelLayerLocations {
 
     public static final ModelLayerLocation ROCK =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID,"rock"),"main");
+
+    public static final ModelLayerLocation BALL =
+            new ModelLayerLocation(Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID,"ball"),"main");
 }

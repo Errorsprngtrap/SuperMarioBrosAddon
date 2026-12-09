@@ -27,6 +27,7 @@ public class ModModelProviders extends ModelProvider {
         itemModels.generateFlatItem(ModItems.RED_STAR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.MINI_MUSHROOM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.GHOST_SHROOM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.FIRE_FLOWER.get(), ModelTemplates.FLAT_ITEM);
 
 
         itemModels.generateFlatItem(ModItems.TEST_ITEM_TWO.get(), ModelTemplates.FLAT_ITEM);

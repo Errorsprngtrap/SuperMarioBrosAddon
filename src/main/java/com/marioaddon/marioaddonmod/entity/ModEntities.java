@@ -30,6 +30,9 @@ public class ModEntities {
     public static final ResourceKey<EntityType<?>> ROCK_KEY = ResourceKey.create(Registries.ENTITY_TYPE,
             Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID, "rock_key"));
 
+    public static final ResourceKey<EntityType<?>> BALL_KEY = ResourceKey.create(Registries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID, "ball_key"));
+
     public static final Supplier<EntityType<CubeMobEntity>> CUBEMOB = ENTITY_TYPES.register("cubemob",
             ()-> EntityType.Builder.of(CubeMobEntity::new, MobCategory.CREATURE).sized(1,1).build(CUBEMOB_KEY));
 
@@ -45,6 +48,8 @@ public class ModEntities {
     public static final Supplier<EntityType<RockProjectileEntity>> ROCK = ENTITY_TYPES.register("rock",
             ()-> EntityType.Builder.<RockProjectileEntity>of(RockProjectileEntity::new, MobCategory.MISC).noLootTable().sized(0.15F,0.15F).build(ROCK_KEY));
 
+    public static final Supplier<EntityType<MarioBallEntity>> BALL = ENTITY_TYPES.register("ball",
+            ()-> EntityType.Builder.<MarioBallEntity>of(MarioBallEntity::new, MobCategory.MISC).noLootTable().sized(0.15F,0.15F).build(BALL_KEY));
 
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);

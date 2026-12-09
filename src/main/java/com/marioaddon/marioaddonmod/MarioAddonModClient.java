@@ -58,6 +58,8 @@ public class MarioAddonModClient {
         EntityRenderers.register(ModEntities.GIRAFFE.get(), GiraffeRenderer::new);
 
         EntityRenderers.register(ModEntities.ROCK.get(), RockRenderer::new);
+        EntityRenderers.register(ModEntities.BALL.get(), RockRenderer::new);
+
     }
 
     @SubscribeEvent
@@ -70,6 +72,8 @@ public class MarioAddonModClient {
         event.registerLayerDefinition(ModModelLayerLocations.GIRAFFE_SADDLE, GiraffeSaddleModel::createBodyLayer);
 
         event.registerLayerDefinition(ModModelLayerLocations.ROCK, RockModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayerLocations.BALL, RockModel::createBodyLayer);
+
     }
 
     @SubscribeEvent

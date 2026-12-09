@@ -1,6 +1,7 @@
-// 26.1.2	2026-12-06T15:18:34.5171326	Model Definitions - marioaddonmod
+// 26.1.2	2026-12-08T21:35:36.65698	Model Definitions - marioaddonmod
 9edbbd116766e90660b1db9c1ed2df13d7f4a276 assets/marioaddonmod/blockstates/test_block.json
 ec832ecd685a3e01b62824ae83206821f4b02ae5 assets/marioaddonmod/items/cuibemob_spawn_egg.json
+5120614678480552f7d17f0d441ee4aa9df31908 assets/marioaddonmod/items/fire_flower.json
 1a79f258183a075a71ebd6cbc5a4b4f32ae7a64c assets/marioaddonmod/items/ghost_shroom.json
 7bdea809ac9aca30ad01bb39cfbe1edf307f1028 assets/marioaddonmod/items/girffe_spawn_egg.json
 ccc0d57fff606fa069910dddadd4647237559c98 assets/marioaddonmod/items/mega_mushroom.json
@@ -28,6 +29,7 @@ eb0b2cdc66fb7be50c6a53b4ad09f44d82a7dc2b assets/marioaddonmod/items/test_shovel.
 4c8e1793093032431839d2a2afd6b1d62e0f6ecb assets/marioaddonmod/items/war_turtle_spawn_egg.json
 74b25b8acbb5e0755f5b8ec1e8f1a333ada83214 assets/marioaddonmod/models/block/test_block.json
 4b3a1aa5be341f916c2410db5b453ee30511239a assets/marioaddonmod/models/item/cuibemob_spawn_egg.json
+935d671e03266d50ff06382ca482cd39a1f3f7ec assets/marioaddonmod/models/item/fire_flower.json
 db165ebe25364afc8edd9f5b9e34b23966c3507a assets/marioaddonmod/models/item/ghost_shroom.json
 450603919dcccfbaff273edbeae1d3663a55ccfe assets/marioaddonmod/models/item/girffe_spawn_egg.json
 c7e2b030ad76ee4527fd8758b1f92df03632a9e1 assets/marioaddonmod/models/item/mega_mushroom.json

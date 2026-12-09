@@ -32,6 +32,7 @@ public class ModItems {
     public static final ResourceKey<Power> RED_STAR_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "red_star"));
     public static final ResourceKey<Power> MINI_MUSHROOM_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "mini_mushroom"));
     public static final ResourceKey<Power> GHOST_SHROOM_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "ghost_shroom"));
+    public static final ResourceKey<Power> FIRE_FLOWER_KEY = ResourceKey.create(PalladiumRegistryKeys.POWER, Identifier.fromNamespaceAndPath("mario", "fire_flower"));
 
 
     public static final DeferredItem<Item> TEST_ITEM = ITEMS.registerSimpleItem(
@@ -94,6 +95,16 @@ public class ModItems {
             Item::new, properties -> {
                 PalladiumItemComponents.powers()
                         .add(EquipmentSlot.MAINHAND,GHOST_SHROOM_KEY)
+                        .applyTo(properties);
+
+                return properties.stacksTo(1);
+            });
+
+    public static final DeferredItem<Item> FIRE_FLOWER = ITEMS.registerItem(
+            "fire_flower",
+            Item::new, properties -> {
+                PalladiumItemComponents.powers()
+                        .add(EquipmentSlot.MAINHAND,FIRE_FLOWER_KEY)
                         .applyTo(properties);
 
                 return properties.stacksTo(1);
