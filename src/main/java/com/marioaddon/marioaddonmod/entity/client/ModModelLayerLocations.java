@@ -28,4 +28,7 @@ public class ModModelLayerLocations {
 
     public static final ModelLayerLocation BALL =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID,"ball"),"main");
+
+    public static final ModelLayerLocation MARIO_FIREBALL =
+            new ModelLayerLocation(Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID,"mario_fireball"),"main");
 }

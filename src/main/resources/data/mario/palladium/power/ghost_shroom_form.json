@@ -22,6 +22,27 @@
                     "cooldown": 40
                 }
             }
+        },
+
+        "projectile2": {
+            "type": "palladium:projectile",
+            "entity_type": "marioaddonmod:mario_fireball",
+            "inaccuracy": 0.2,
+            "velocity": 0.75,
+            "swinging_arm": "both",
+            "ignore_player_movement": true,
+            "offset": [
+                0,
+                0,
+                0
+            ],
+            "state" : {
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "activation",
+                    "cooldown": 40
+                }
+            }
         }
 
     }

@@ -1,8 +1,11 @@
 package com.marioaddon.marioaddonmod.entity.custom;
 
+import net.minecraft.client.particle.Particle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
@@ -26,6 +29,7 @@ public class MarioBallEntity extends ThrowableProjectile {
         BlockPos blockPos = hitResult.getBlockPos();
         BlockState state = this.level().getBlockState(blockPos);
 
+        Level level = this.level();
 
         double HeightImpact = hitResult.getLocation().y - blockPos.getY();
         double HeightBlock = state.getCollisionShape(this.level(), blockPos).max(Direction.Axis.Y);
@@ -36,6 +40,7 @@ public class MarioBallEntity extends ThrowableProjectile {
                 this.setDeltaMovement(vSpeed.x,bouncePower,vSpeed.z);
                 this.bounceAmount -= 1;
             } else {
+                destroyParticle(ParticleTypes.CLOUD,((ServerLevel) level));
                 this.discard();
             }
         }else {
@@ -49,4 +54,7 @@ public class MarioBallEntity extends ThrowableProjectile {
 
     }
 
+    private void destroyParticle(Particle particle, ServerLevel level){
+
+    }
 }

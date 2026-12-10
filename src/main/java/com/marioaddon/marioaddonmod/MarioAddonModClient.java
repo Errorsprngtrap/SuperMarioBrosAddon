@@ -7,6 +7,8 @@ import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeModel;
 import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeRenderer;
 import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeSaddleModel;
 import com.marioaddon.marioaddonmod.entity.client.MarioBall.BallRenderer;
+import com.marioaddon.marioaddonmod.entity.client.MarioFireball.MarioFireBallModel;
+import com.marioaddon.marioaddonmod.entity.client.MarioFireball.MarioFireBallRenderer;
 import com.marioaddon.marioaddonmod.entity.client.ModModelLayerLocations;
 import com.marioaddon.marioaddonmod.entity.client.PuffBall.PuffBallModel;
 import com.marioaddon.marioaddonmod.entity.client.PuffBall.PuffBallRenderer;
@@ -60,6 +62,8 @@ public class MarioAddonModClient {
 
         EntityRenderers.register(ModEntities.ROCK.get(), RockRenderer::new);
         EntityRenderers.register(ModEntities.BALL.get(), BallRenderer::new);
+        EntityRenderers.register(ModEntities.MARIO_FIREBALL.get(), MarioFireBallRenderer::new);
+
 
     }
 
@@ -74,6 +78,7 @@ public class MarioAddonModClient {
 
         event.registerLayerDefinition(ModModelLayerLocations.ROCK, RockModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayerLocations.BALL, RockModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayerLocations.MARIO_FIREBALL, MarioFireBallModel::createBodyLayer);
 
     }
 
