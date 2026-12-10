@@ -3,6 +3,7 @@ package com.marioaddon.marioaddonmod.entity.custom;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -28,9 +29,7 @@ public class MarioBallEntity extends ThrowableProjectile {
         System.out.print("touched");
         BlockPos blockPos = hitResult.getBlockPos();
         BlockState state = this.level().getBlockState(blockPos);
-
         Level level = this.level();
-
         double HeightImpact = hitResult.getLocation().y - blockPos.getY();
         double HeightBlock = state.getCollisionShape(this.level(), blockPos).max(Direction.Axis.Y);
 
@@ -40,11 +39,10 @@ public class MarioBallEntity extends ThrowableProjectile {
                 this.setDeltaMovement(vSpeed.x,bouncePower,vSpeed.z);
                 this.bounceAmount -= 1;
             } else {
-                destroyParticle(ParticleTypes.CLOUD,((ServerLevel) level));
-                this.discard();
+                destroyParticle(ParticleTypes.CLOUD,hitResult);
             }
         }else {
-            this.discard();
+            destroyParticle(ParticleTypes.CLOUD,hitResult);
         }
         super.onHitBlock(hitResult);
     }
@@ -54,7 +52,18 @@ public class MarioBallEntity extends ThrowableProjectile {
 
     }
 
-    private void destroyParticle(Particle particle, ServerLevel level){
+    private void destroyParticle(ParticleOptions particle, BlockHitResult hitResult){
+        Level level = level();
 
+        if (!level.isClientSide()) {
+            ((ServerLevel) level).sendParticles(
+                    particle,
+                    hitResult.getLocation().x + 0.5 ,hitResult.getLocation().y + 0.5,hitResult.getLocation().z + 0.5,
+                    20,
+                    .1,.1,.1,
+                    1
+            );
+            discard();
+        }
     }
 }
