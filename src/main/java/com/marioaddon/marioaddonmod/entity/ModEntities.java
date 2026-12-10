@@ -49,7 +49,7 @@ public class ModEntities {
             ()-> EntityType.Builder.<RockProjectileEntity>of(RockProjectileEntity::new, MobCategory.MISC).noLootTable().sized(0.15F,0.15F).build(ROCK_KEY));
 
     public static final Supplier<EntityType<MarioBallEntity>> BALL = ENTITY_TYPES.register("ball",
-            ()-> EntityType.Builder.<MarioBallEntity>of(MarioBallEntity::new, MobCategory.MISC).noLootTable().sized(0.15F,0.15F).build(BALL_KEY));
+            ()-> EntityType.Builder.<MarioBallEntity>of(MarioBallEntity::new, MobCategory.MISC).noLootTable().sized(0.45F,0.45F).build(BALL_KEY));
 
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);
