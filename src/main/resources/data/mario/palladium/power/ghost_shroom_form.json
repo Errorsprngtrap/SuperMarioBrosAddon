@@ -7,7 +7,7 @@
             "type": "palladium:projectile",
             "entity_type": "marioaddonmod:ball",
             "inaccuracy": 0.2,
-            "velocity": 0.8,
+            "velocity": 0.75,
             "swinging_arm": "both",
             "ignore_player_movement": true,
             "offset": [
