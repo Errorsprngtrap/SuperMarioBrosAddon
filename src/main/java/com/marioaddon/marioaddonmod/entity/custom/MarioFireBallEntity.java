@@ -75,7 +75,6 @@ public class MarioFireBallEntity extends MarioBallEntity{
                         level.setBlockAndUpdate(posUp, fireState);
                     }
                 }
-
             } else if (state.is(Blocks.ICE)) {
                 level.setBlockAndUpdate(blockpos, Blocks.WATER.defaultBlockState());
             }
