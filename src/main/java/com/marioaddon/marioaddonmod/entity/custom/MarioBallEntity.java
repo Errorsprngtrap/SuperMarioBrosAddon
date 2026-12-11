@@ -43,6 +43,9 @@ public class MarioBallEntity extends ThrowableProjectile {
                     .001,.001,.001,
                     0.05
             );
+
+            surroundingBlock();
+            surroundingEntity();
         }
     }
 
@@ -95,12 +98,21 @@ public class MarioBallEntity extends ThrowableProjectile {
     protected void onHitBlock(BlockHitResult hitResult) {
         if (canBounce(hitResult)) {
             onBounce();
+            hitBlockEffect(hitResult);
         } else {
+            hitBlockEffect(hitResult);
             destroyParticle(hitResult);
         }
         super.onHitBlock(hitResult);
     }
 
+    protected void hitBlockEffect(BlockHitResult hitResult) {
+
+    }
+
+    protected void surroundingBlock(){
+
+    }
 
     //particles
     private void destroyParticle(BlockHitResult hitResult){
@@ -121,7 +133,7 @@ public class MarioBallEntity extends ThrowableProjectile {
     //entity hit
     protected void damageEntity(EntityHitResult hitResult){
         Entity entity = hitResult.getEntity();
-        if (level() instanceof ServerLevel) {
+        if (this.damage > 0 && level() instanceof ServerLevel) {
             ServerLevel serverLevel = (ServerLevel) level();
             entity.hurtServer(serverLevel,entity.damageSources().generic(),damage);
         }
@@ -135,5 +147,11 @@ public class MarioBallEntity extends ThrowableProjectile {
     protected void onHitEntity(EntityHitResult hitResult) {
         super.onHitEntity(hitResult);
         damageEntity(hitResult);
+        applyEffecty(hitResult);
+        discard();
+    }
+
+    protected void surroundingEntity(){
+
     }
 }
