@@ -70,7 +70,7 @@ public class MarioFireBallEntity extends MarioBallEntity{
                 BlockState targetBlockUp = level.getBlockState(posUp);
 
                 if (state.isSolidRender() && targetBlockUp.isAir()){
-                    if (this.getRandom().nextFloat() < 0.12F) {
+                    if (this.getRandom().nextFloat() < 0.42F) {
                         BlockState fireState = BaseFireBlock.getState(level,posUp);
                         level.setBlockAndUpdate(posUp, fireState);
                     }
