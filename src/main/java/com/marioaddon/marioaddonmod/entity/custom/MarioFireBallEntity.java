@@ -9,7 +9,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 
@@ -54,8 +56,31 @@ public class MarioFireBallEntity extends MarioBallEntity{
     }
 
     @Override
-    protected void surroundingBlock() {
-        Entity entity = this;
+    protected void surroundingBlock(ServerLevel level) {
+        AABB zone = this.getBoundingBox().inflate(1);
+
+        for (BlockPos blockpos : BlockPos.betweenClosed(
+                BlockPos.containing(zone.minX,zone.minY,zone.minZ),
+                BlockPos.containing(zone.maxX,zone.maxY,zone.maxZ))) {
+
+            BlockState state = level.getBlockState(blockpos);
+
+            if (state.is(Blocks.NETHERRACK)) {
+                BlockPos posUp = blockpos.above();
+                BlockState targetBlockUp = level.getBlockState(posUp);
+
+                if (state.isSolidRender() && targetBlockUp.isAir()){
+                    if (this.getRandom().nextFloat() < 0.12F) {
+                        BlockState fireState = BaseFireBlock.getState(level,posUp);
+                        level.setBlockAndUpdate(posUp, fireState);
+                    }
+                }
+
+            } else if (state.is(Blocks.ICE)) {
+                level.setBlockAndUpdate(blockpos, Blocks.WATER.defaultBlockState());
+            }
+
+        }
 
     }
 }

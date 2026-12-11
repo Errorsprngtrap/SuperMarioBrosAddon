@@ -44,8 +44,8 @@ public class MarioBallEntity extends ThrowableProjectile {
                     0.05
             );
 
-            surroundingBlock();
-            surroundingEntity();
+            surroundingBlock(serverLevel);
+            surroundingEntity(serverLevel);
         }
     }
 
@@ -110,7 +110,7 @@ public class MarioBallEntity extends ThrowableProjectile {
 
     }
 
-    protected void surroundingBlock(){
+    protected void surroundingBlock(ServerLevel serverLevel){
 
     }
 
@@ -151,7 +151,7 @@ public class MarioBallEntity extends ThrowableProjectile {
         discard();
     }
 
-    protected void surroundingEntity(){
+    protected void surroundingEntity(ServerLevel serverLevel){
 
     }
 }
