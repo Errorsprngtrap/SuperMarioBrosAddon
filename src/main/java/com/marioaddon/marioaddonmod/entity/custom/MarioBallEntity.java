@@ -36,17 +36,21 @@ public class MarioBallEntity extends ThrowableProjectile {
         super.tick();
         if (level() instanceof ServerLevel) {
             ServerLevel serverLevel = (ServerLevel) level();
-            ((ServerLevel) level()).sendParticles(
-                    getParticle(),
-                    this.position().x,this.position().y,this.position().z,
-                    5,
-                    .001,.001,.001,
-                    0.05
-            );
-
-            surroundingBlock(serverLevel);
-            surroundingEntity(serverLevel);
+           tickServer(serverLevel);
         }
+    }
+
+    protected void tickServer(ServerLevel serverLevel) {
+        ((ServerLevel) level()).sendParticles(
+                getParticle(),
+                this.position().x,this.position().y,this.position().z,
+                5,
+                .001,.001,.001,
+                0.05
+        );
+
+        surroundingBlock(serverLevel);
+        surroundingEntity(serverLevel);
     }
 
     //data stuff

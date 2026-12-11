@@ -11,15 +11,42 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 
-public class MarioFireBallEntity extends MarioBallEntity{
+import java.util.HashSet;
+import java.util.Set;
 
+public class MarioFireBallEntity extends MarioBallEntity{
+    protected boolean surviveInWater = false;
+    private Set<BlockPos> checkedBlocks = new HashSet<BlockPos>();
 
     public MarioFireBallEntity(EntityType<? extends ThrowableProjectile> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void tickServer(ServerLevel serverLevel) {
+        if (this.isInWater() && !this.surviveInWater) {
+            discard();
+        }
+        super.tickServer(serverLevel);
+    }
+
+    //data
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        this.surviveInWater = input.getBooleanOr("surviveinwater",this.surviveInWater);
+        super.readAdditionalSaveData(input);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        output.putBoolean("surviveinwater", this.surviveInWater);
+        super.addAdditionalSaveData(output);
     }
 
     @Override
@@ -65,21 +92,22 @@ public class MarioFireBallEntity extends MarioBallEntity{
 
             BlockState state = level.getBlockState(blockpos);
 
-            if (state.is(Blocks.NETHERRACK)) {
-                BlockPos posUp = blockpos.above();
-                BlockState targetBlockUp = level.getBlockState(posUp);
+            if (!this.checkedBlocks.add(blockpos.immutable())) {
+                if (state.is(Blocks.NETHERRACK)) {
+                    BlockPos posUp = blockpos.above();
+                    BlockState targetBlockUp = level.getBlockState(posUp);
 
-                if (state.isSolidRender() && targetBlockUp.isAir()){
-                    if (this.getRandom().nextFloat() < 0.42F) {
-                        BlockState fireState = BaseFireBlock.getState(level,posUp);
-                        level.setBlockAndUpdate(posUp, fireState);
+                    if (state.isSolidRender() && targetBlockUp.isAir()){
+                        if (this.getRandom().nextFloat() < 0.02F) {
+                            BlockState fireState = BaseFireBlock.getState(level,posUp);
+                            level.setBlockAndUpdate(posUp, fireState);
+                        }
                     }
+                } else if (state.is(Blocks.ICE)) {
+                    level.setBlockAndUpdate(blockpos, Blocks.WATER.defaultBlockState());
                 }
-            } else if (state.is(Blocks.ICE)) {
-                level.setBlockAndUpdate(blockpos, Blocks.WATER.defaultBlockState());
             }
-
         }
-
     }
+
 }
