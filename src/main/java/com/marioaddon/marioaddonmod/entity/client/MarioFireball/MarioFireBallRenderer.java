@@ -3,6 +3,7 @@ package com.marioaddon.marioaddonmod.entity.client.MarioFireball;
 import com.marioaddon.marioaddonmod.MarioAddonMod;
 import com.marioaddon.marioaddonmod.entity.client.ModModelLayerLocations;
 import com.marioaddon.marioaddonmod.entity.custom.MarioBallEntity;
+import com.marioaddon.marioaddonmod.entity.custom.MarioFireBallEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -12,12 +13,12 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 
-public class MarioFireBallRenderer extends EntityRenderer<MarioBallEntity, MarioFireBallRenderState> {
+public class MarioFireBallRenderer extends EntityRenderer<MarioFireBallEntity, MarioFireBallRenderState> {
     private MarioFireBallModel model;
 
     public MarioFireBallRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.model = new MarioFireBallModel(context.bakeLayer(ModModelLayerLocations.ROCK));
+        this.model = new MarioFireBallModel(context.bakeLayer(ModModelLayerLocations.MARIO_FIREBALL));
     }
 
     @Override
@@ -26,7 +27,7 @@ public class MarioFireBallRenderer extends EntityRenderer<MarioBallEntity, Mario
     }
 
     @Override
-    public void extractRenderState(MarioBallEntity entity, MarioFireBallRenderState state, float partialTicks) {
+    public void extractRenderState(MarioFireBallEntity entity, MarioFireBallRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
 
     }

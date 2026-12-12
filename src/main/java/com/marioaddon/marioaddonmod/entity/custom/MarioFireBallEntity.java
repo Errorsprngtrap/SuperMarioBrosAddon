@@ -55,11 +55,6 @@ public class MarioFireBallEntity extends MarioBallEntity{
     }
 
     @Override
-    protected void onHitBlock(BlockHitResult hitResult) {
-        super.onHitBlock(hitResult);
-    }
-
-    @Override
     protected void applyEffecty(EntityHitResult hitResult) {
         Entity entity = hitResult.getEntity();
         entity.igniteForSeconds(3);
