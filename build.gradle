@@ -47,6 +47,25 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+
+    // Palladium Power Designer (Forgejo releases)
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = "PPD Releases"
+                url = "https://git.threetag.net/BanditHelps/Palladium-Power-Designer/releases/download"
+                patternLayout {
+                    artifact "[revision]/[module]-[revision].[ext]"
+                }
+                metadataSources {
+                    artifact()
+                }
+            }
+        }
+        filter {
+            includeModule "net.threetag", "ppd"
+        }
+    }
 }
 
 base {

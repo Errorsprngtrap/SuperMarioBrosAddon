@@ -24,8 +24,8 @@ import net.minecraft.world.phys.Vec3;
 public class MarioBallEntity extends ThrowableProjectile {
     private int bounceAmount = 2;
     private float bouncePower = 0.35F;
-    private float waterBouncePower = 1.25F;
-    private float waterSpeedMultiplier = 8.0F;
+    private float waterBouncePower = 0.6F;
+    private float waterInertia = 0.95F;
     protected float damage = 4.0F;
 
     public MarioBallEntity(EntityType<? extends ThrowableProjectile> type, Level level) {
@@ -36,6 +36,11 @@ public class MarioBallEntity extends ThrowableProjectile {
     @Override
     public void tick() {
         super.tick();
+
+        if (this.isInWater()) {
+            this.setDeltaMovement(this.getDeltaMovement().scale(waterInertia / 0.8F));
+        }
+
         if (level() instanceof ServerLevel) {
             ServerLevel serverLevel = (ServerLevel) level();
            tickServer(serverLevel);
@@ -100,7 +105,7 @@ public class MarioBallEntity extends ThrowableProjectile {
     protected void onBounce(){
         Vec3 vSpeed = this.getDeltaMovement();
         if (this.isInWater()){
-            this.setDeltaMovement(vSpeed.x * waterSpeedMultiplier,waterBouncePower,vSpeed.z * waterSpeedMultiplier);
+            this.setDeltaMovement(vSpeed.x,waterBouncePower,vSpeed.z);
 
         }else{
             this.setDeltaMovement(vSpeed.x,bouncePower,vSpeed.z);
