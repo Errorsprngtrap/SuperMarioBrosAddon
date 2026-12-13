@@ -15,10 +15,10 @@
                 0,
                 0
             ],
-            "entity_data" : {
-                "Damage" : 10.0
+            "entity_data": {
+                "Damage": 10.0
             },
-            "state" : {
+            "state": {
                 "enabling": {
                     "type": "palladium:key_bind",
                     "behaviour": "activation",
@@ -26,7 +26,6 @@
                 }
             }
         },
-
         "projectile2": {
             "type": "palladium:projectile",
             "entity_type": "marioaddonmod:mario_fireball",
@@ -39,10 +38,10 @@
                 0,
                 0
             ],
-            "entity_data" : {
-                "Damage" : 4.0
+            "entity_data": {
+                "Damage": 4.0
             },
-            "state" : {
+            "state": {
                 "enabling": {
                     "type": "palladium:key_bind",
                     "behaviour": "activation",
@@ -50,7 +49,6 @@
                 }
             }
         },
-
         "projectile3": {
             "type": "palladium:projectile",
             "entity_type": "marioaddonmod:mario_fireball",
@@ -63,11 +61,11 @@
                 0,
                 0
             ],
-            "entity_data" : {
-                "Damage" : 4.0,
+            "entity_data": {
+                "Damage": 4.0,
                 "surviveinwater": true
             },
-            "state" : {
+            "state": {
                 "enabling": {
                     "type": "palladium:key_bind",
                     "behaviour": "activation",
@@ -75,7 +73,6 @@
                 }
             }
         },
-
         "projectile4": {
             "type": "palladium:projectile",
             "entity_type": "marioaddonmod:mario_iceball",
@@ -88,10 +85,10 @@
                 0,
                 0
             ],
-            "entity_data" : {
-                "Damage" : 4.0
+            "entity_data": {
+                "Damage": 4.0
             },
-            "state" : {
+            "state": {
                 "enabling": {
                     "type": "palladium:key_bind",
                     "behaviour": "activation",
@@ -99,6 +96,5 @@
                 }
             }
         }
-
     }
 }

@@ -7,8 +7,8 @@
             "first_tick_action": {
                 "type": "palladium:run_command",
                 "command": [
-                    "palladium superpower add mario:ghost_shroom_form @s",
-                    "clear @s marioaddonmod:ghost_shroom 1"
+                    "palladium superpower add mario:fire_flower_form @s",
+                    "clear @s marioaddonmod:fire_flower 1"
                 ]
             },
             "state": {
