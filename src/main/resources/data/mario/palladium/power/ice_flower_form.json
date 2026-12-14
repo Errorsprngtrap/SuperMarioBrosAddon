@@ -3,6 +3,17 @@
     "icon": "minecraft:command_block",
     "persistent_data": true,
     "abilities": {
+        "root": {
+            "type": "palladium:dummy",
+            "icon" : {
+                "type": "palladium:item",
+                "item": {
+                    "id": "marioaddonmod:ice_flower"
+                }
+            },
+            "description": "Your powered by the power of teh ice flower."
+        },
+
         "ice_ball": {
             "type": "palladium:projectile",
             "entity_type": "marioaddonmod:mario_iceball",
@@ -82,69 +93,9 @@
             }
         },
 
-        "ice_walk_dummy": {
-            "type": "palladium:dummy",
-            "state": {
-                "unlocking": [
-                    {
-                    "type": "palladium:buyable",
-                    "cost": {
-                        "type": "palladium:experience_level",
-                        "xp_level": 10
-                    }
-                },
-                    {
-                        "type": "palladium:not",
-                        "conditions": [
-                            {
-                                "type": "palladium:ability_unlocked",
-                                "ability": "better_ice_walk_dummy"
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-
         "ice_walk": {
             "type": "marioaddonmod:ice_walk",
             "state": {
-                "unlocking": [
-                    {
-                        "type": "palladium:ability_unlocked",
-                        "ability": "ice_walk_dummy"
-                    }
-                ],
-                "enabling": {
-                    "type": "palladium:key_bind",
-                    "behaviour": "toggle"
-                }
-            }
-        },
-
-        "better_ice_walk_dummy": {
-            "type": "palladium:dummy",
-            "state": {
-                "unlocking": {
-                    "type": "palladium:buyable",
-                    "cost": {
-                        "type": "palladium:experience_level",
-                        "xp_level": 10
-                    }
-                }
-            }
-        },
-
-        "better_ice_walk": {
-            "type": "marioaddonmod:ice_walk",
-            "radius" : 3,
-            "state": {
-                "unlocking": [
-                    {
-                        "type": "palladium:ability_unlocked",
-                        "ability": "better_ice_walk_dummy"
-                    }
-                ],
                 "enabling": {
                     "type": "palladium:key_bind",
                     "behaviour": "toggle"

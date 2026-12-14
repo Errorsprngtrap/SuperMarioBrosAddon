@@ -66,6 +66,20 @@ repositories {
             includeModule "net.threetag", "ppd"
         }
     }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Rinku"
+                url = "https://keksuccino.github.io/maven/"
+            }
+        }
+        filter {
+            includeModule "de.keksuccino", "rinku-neoforge"
+        }
+    }
+
+
 }
 
 base {
@@ -164,6 +178,7 @@ dependencies {
     implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:$player_animation_lib_version")
 
     localRuntime "net.threetag:ppd:${ppd_version}"
+    localRuntime "de.keksuccino:rinku-neoforge:$rinku_version"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

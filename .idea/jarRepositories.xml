@@ -36,5 +36,10 @@
       <option name="name" value="Modrinth" />
       <option name="url" value="https://api.modrinth.com/maven" />
     </remote-repository>
+    <remote-repository>
+      <option name="id" value="Rinku" />
+      <option name="name" value="Rinku" />
+      <option name="url" value="https://keksuccino.github.io/maven/" />
+    </remote-repository>
   </component>
 </project>
