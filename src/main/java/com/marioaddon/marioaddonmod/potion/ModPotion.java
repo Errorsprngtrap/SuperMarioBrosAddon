@@ -13,9 +13,9 @@ public class ModPotion {
     public static final DeferredRegister<Potion> POTIONS =
             DeferredRegister.create(BuiltInRegistries.POTION, MarioAddonMod.MOD_ID);
 
-    public static final Holder<Potion> TEST_POTION = POTIONS.register(
-            "test_potion",
-            () -> new Potion("test_potion",new MobEffectInstance(ModEffects.TEST_EFFECT,100,0))
+    public static final Holder<Potion> ICE_POTION = POTIONS.register(
+            "ice_potion",
+            () -> new Potion("ice_potion",new MobEffectInstance(ModEffects.ICE_EFFECT,100,0))
     );
 
     public static void register(IEventBus eventBus) {

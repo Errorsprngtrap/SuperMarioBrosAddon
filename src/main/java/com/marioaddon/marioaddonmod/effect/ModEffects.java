@@ -12,8 +12,8 @@ public class ModEffects {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS =
             DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, MarioAddonMod.MOD_ID);
 
-    public static final Holder<MobEffect> TEST_EFFECT = MOB_EFFECTS.register("test_effect",
-            () -> new ExampleEffect(MobEffectCategory.NEUTRAL, 0xffffff)
+    public static final Holder<MobEffect> ICE_EFFECT = MOB_EFFECTS.register("ice_effect",
+            () -> new IcedEffect(MobEffectCategory.NEUTRAL, 0xffffff)
     );
 
     public static void register(IEventBus eventBus) {

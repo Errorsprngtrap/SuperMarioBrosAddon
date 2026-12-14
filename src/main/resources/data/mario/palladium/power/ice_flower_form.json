@@ -1,0 +1,155 @@
+{
+    "name": "Ice Flower Form",
+    "icon": "minecraft:command_block",
+    "persistent_data": true,
+    "abilities": {
+        "ice_ball": {
+            "type": "palladium:projectile",
+            "entity_type": "marioaddonmod:mario_iceball",
+            "inaccuracy": 0.2,
+            "velocity": 0.75,
+            "swinging_arm": "both",
+            "ignore_player_movement": true,
+            "offset": [
+                0,
+                0,
+                0
+            ],
+            "entity_data": {
+                "Damage": 4.0,
+                "TickEffectTime": 160
+            },
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "better_iceball_dummy"
+                            }
+                        ]
+                    }
+                ],
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "activation",
+                    "cooldown": 40
+                }
+            }
+        },
+        "better_iceball_dummy": {
+            "type": "palladium:dummy",
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "palladium:experience_level",
+                        "xp_level": 10
+                    }
+                }
+            }
+        },
+        "better_ice_ball": {
+            "type": "palladium:projectile",
+            "entity_type": "marioaddonmod:mario_iceball",
+            "inaccuracy": 0.2,
+            "velocity": 0.75,
+            "swinging_arm": "both",
+            "ignore_player_movement": true,
+            "offset": [
+                0,
+                0,
+                0
+            ],
+            "entity_data": {
+                "Damage": 4.0,
+                "Radius": 3,
+                "TickEffectTime": 300
+            },
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "better_iceball_dummy"
+                    }
+                ],
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "activation",
+                    "cooldown": 40
+                }
+            }
+        },
+
+        "ice_walk_dummy": {
+            "type": "palladium:dummy",
+            "state": {
+                "unlocking": [
+                    {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "palladium:experience_level",
+                        "xp_level": 10
+                    }
+                },
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "better_ice_walk_dummy"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+
+        "ice_walk": {
+            "type": "marioaddonmod:ice_walk",
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "ice_walk_dummy"
+                    }
+                ],
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "toggle"
+                }
+            }
+        },
+
+        "better_ice_walk_dummy": {
+            "type": "palladium:dummy",
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "palladium:experience_level",
+                        "xp_level": 10
+                    }
+                }
+            }
+        },
+
+        "better_ice_walk": {
+            "type": "marioaddonmod:ice_walk",
+            "radius" : 3,
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "better_ice_walk_dummy"
+                    }
+                ],
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "toggle"
+                }
+            }
+        }
+    }
+}

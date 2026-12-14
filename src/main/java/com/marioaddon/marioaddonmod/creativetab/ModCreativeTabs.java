@@ -62,8 +62,8 @@ public class ModCreativeTabs {
                         output.accept(ModItems.MINI_MUSHROOM);
                         output.accept(ModItems.GHOST_SHROOM);
                         output.accept(ModItems.FIRE_FLOWER);
-
-
+                        output.accept(ModItems.ICE_FLOWER);
+                        output.accept(ModItems.GOLD_FLOWER);
                     })
                     .build()
     );
