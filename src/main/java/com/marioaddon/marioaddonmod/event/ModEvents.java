@@ -64,7 +64,9 @@ public class ModEvents {
 
                 SuperpowerUtil.removeSuperpower(livingEntity,power ->
                         power.unwrapKey().orElseThrow().identifier().toString().equals("mario:mini_mushroom_form"));
-
+            } else if (event.getInflictedDamage() > 4.0F) {
+                SuperpowerUtil.removeSuperpower(livingEntity,power ->
+                        power.unwrapKey().orElseThrow().identifier().toString().equals("mario:ice_flower_form"));
             }
         }
     }
