@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-13T20:06:08.8160619	Model Definitions - marioaddonmod
+// 26.1.2	2026-12-18T20:52:28.9219814	Model Definitions - marioaddonmod
 9edbbd116766e90660b1db9c1ed2df13d7f4a276 assets/marioaddonmod/blockstates/test_block.json
 ec832ecd685a3e01b62824ae83206821f4b02ae5 assets/marioaddonmod/items/cuibemob_spawn_egg.json
 5120614678480552f7d17f0d441ee4aa9df31908 assets/marioaddonmod/items/fire_flower.json
@@ -9,6 +9,7 @@ ec832ecd685a3e01b62824ae83206821f4b02ae5 assets/marioaddonmod/items/cuibemob_spa
 ccc0d57fff606fa069910dddadd4647237559c98 assets/marioaddonmod/items/mega_mushroom.json
 0236592005a69158fc5fbbcd345b87168771e014 assets/marioaddonmod/items/mini_mushroom.json
 d615cec25d1ee03f2c523cff5ecbcc21f8663dc9 assets/marioaddonmod/items/puffball_spawn_egg.json
+b6f6593c16b8de6981b95b8c6f0f1e728ba8793c assets/marioaddonmod/items/question_mark.json
 530b6a08b23d83e6ca29aafd456d6750770c7dd1 assets/marioaddonmod/items/red_star.json
 6a148753e8fb185b1984b7752face601d9999287 assets/marioaddonmod/items/rock.json
 37cb745ecbe14478f6749e7a0f0ea784c585ffbf assets/marioaddonmod/items/super_mushroom.json
@@ -39,6 +40,7 @@ db165ebe25364afc8edd9f5b9e34b23966c3507a assets/marioaddonmod/models/item/ghost_
 c7e2b030ad76ee4527fd8758b1f92df03632a9e1 assets/marioaddonmod/models/item/mega_mushroom.json
 78422bf6ec58690d7d5abbfc7f4df1775bbf019f assets/marioaddonmod/models/item/mini_mushroom.json
 207ad7a89bac6fdf0e08a99d93b3c8f32963906c assets/marioaddonmod/models/item/puffball_spawn_egg.json
+17400ce14c309866d88878e2f261d5b91c32f21b assets/marioaddonmod/models/item/question_mark.json
 c08cce6df395055cfff3d9e626dbdc72c4ae666a assets/marioaddonmod/models/item/red_star.json
 f534edffb25bf3b03548dd76bf5d24ddf6ad23af assets/marioaddonmod/models/item/super_mushroom.json
 bce9c039f364522fb8d38ae210c14ec6213892ea assets/marioaddonmod/models/item/super_star.json

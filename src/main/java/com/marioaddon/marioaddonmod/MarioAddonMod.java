@@ -8,6 +8,7 @@ import com.marioaddon.marioaddonmod.creativetab.ModCreativeTabs;
 import com.marioaddon.marioaddonmod.effect.ModEffects;
 import com.marioaddon.marioaddonmod.entity.ModEntities;
 import com.marioaddon.marioaddonmod.item.ModItems;
+import com.marioaddon.marioaddonmod.loot.ModLootModifiers;
 import com.marioaddon.marioaddonmod.menu.ModMenuTypes;
 import com.marioaddon.marioaddonmod.particles.ModParticles;
 import com.marioaddon.marioaddonmod.potion.ModPotion;
@@ -58,6 +59,8 @@ public class MarioAddonMod {
         ModParticles.register(modEventBus);
 
         ModAbilities.register(modEventBus);
+
+        ModLootModifiers.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

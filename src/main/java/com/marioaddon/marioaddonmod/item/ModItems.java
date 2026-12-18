@@ -3,6 +3,7 @@ package com.marioaddon.marioaddonmod.item;
 import com.marioaddon.marioaddonmod.MarioAddonMod;
 import com.marioaddon.marioaddonmod.armormaterial.ModArmorMaterials;
 import com.marioaddon.marioaddonmod.entity.ModEntities;
+import com.marioaddon.marioaddonmod.item.Custom.Question_Mark;
 import com.marioaddon.marioaddonmod.item.Custom.RockItem;
 import com.marioaddon.marioaddonmod.item.Custom.TestItemComponent;
 import com.marioaddon.marioaddonmod.item.Custom.WarTurtleArmor;
@@ -40,6 +41,11 @@ public class ModItems {
     public static final DeferredItem<Item> TEST_ITEM = ITEMS.registerSimpleItem(
             "test_item",
             properties ->  properties
+    );
+
+    public static final DeferredItem<Item> QUESTION_BLOCK = ITEMS.registerItem(
+            "question_mark",
+            properties ->  new Question_Mark(properties)
     );
 
     public static final DeferredItem<Item> MEGA_MUSHROOM = ITEMS.registerItem(

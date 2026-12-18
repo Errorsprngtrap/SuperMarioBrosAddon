@@ -82,7 +82,7 @@ public class DamageShieldAbility extends Ability {
         @Override
         public void addDocumentation(CodecDocumentationBuilder<Ability, DamageShieldAbility> builder, HolderLookup.Provider provider) {
             builder.setDescription("WIP")
-                    .addOptional("range", TYPE_FLOAT, "wip radius", 1.0F)
+                    .addOptional("radius", TYPE_FLOAT, "wip radius", 1.0F)
                     .addOptional("damage", TYPE_INT, "wip damages", 1)
                     .addExampleObject(new DamageShieldAbility(
                             0.0F,0,

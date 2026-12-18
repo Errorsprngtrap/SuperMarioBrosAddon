@@ -20,6 +20,7 @@ public class ModModelProviders extends ModelProvider {
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         //items
         itemModels.generateFlatItem(ModItems.TEST_ITEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.QUESTION_BLOCK.get(), ModelTemplates.FLAT_ITEM);
 
         itemModels.generateFlatItem(ModItems.MEGA_MUSHROOM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SUPER_MUSHROOM.get(), ModelTemplates.FLAT_ITEM);

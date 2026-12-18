@@ -5,17 +5,110 @@
     "abilities": {
         "root": {
             "type": "palladium:dummy",
-            "icon" : {
-                "type": "palladium:item",
-                "item": {
-                    "id": "marioaddonmod:ice_flower"
+            "properties": {
+                "icon": {
+                    "type": "palladium:item",
+                    "item": {
+                        "id": "marioaddonmod:ice_flower"
+                    }
+                },
+                "description": "Your powered by the power of teh ice flower."
+            }
+        },
+
+        "iceball_dummy": {
+            "type": "palladium:dummy",
+
+            "properties": {
+                "icon": "mario:icon/iceball",
+                "description": "Let you throw iceball"
+            },
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "root"
+                    }
+                ]
+            }
+        },
+
+        "iceball_dummy_2": {
+            "type": "palladium:dummy",
+            "properties": {
+                "icon": "mario:icon/iceball",
+                "description": {
+                    "locked": "You cannot throw better iceball yet",
+                    "unlocked": "Allows the player to send more powerful iceball."
                 }
             },
-            "description": "Your powered by the power of teh ice flower."
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "palladium:experience_level",
+                        "xp_level": 10
+                    },
+                    "conditions": {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "iceball_dummy"
+                    }
+                }
+            }
+        },
+
+        "ice_walk_dummy": {
+            "type": "palladium:dummy",
+
+            "properties": {
+                "icon": "mario:icon/iceball",
+                "description": "Let you throw iceball"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "palladium:experience_level",
+                        "xp_level": 6
+                    },
+                    "conditions": {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "root"
+                    }
+                }
+            }
+        },
+
+        "ice_walk_dummy_2": {
+            "type": "palladium:dummy",
+            "properties": {
+                "icon": "mario:icon/iceball",
+                "description": {
+                    "locked": "You cannot throw better iceball yet",
+                    "unlocked": "Allows the player to send more powerful iceball."
+                }
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "palladium:experience_level",
+                        "xp_level": 15
+                    },
+                    "conditions": {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "ice_walk_dummy"
+                    }
+                }
+            }
         },
 
         "ice_ball": {
             "type": "palladium:projectile",
+            "properties": {
+                "hidden_in_gui" : true,
+                "list_index" : 0
+            },
             "entity_type": "marioaddonmod:mario_iceball",
             "inaccuracy": 0.2,
             "velocity": 0.75,
@@ -37,9 +130,13 @@
                         "conditions": [
                             {
                                 "type": "palladium:ability_unlocked",
-                                "ability": "better_iceball_dummy"
+                                "ability": "iceball_dummy_2"
                             }
                         ]
+                    },
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "iceball_dummy"
                     }
                 ],
                 "enabling": {
@@ -49,20 +146,13 @@
                 }
             }
         },
-        "better_iceball_dummy": {
-            "type": "palladium:dummy",
-            "state": {
-                "unlocking": {
-                    "type": "palladium:buyable",
-                    "cost": {
-                        "type": "palladium:experience_level",
-                        "xp_level": 10
-                    }
-                }
-            }
-        },
-        "better_ice_ball": {
+
+        "ice_ball_2": {
             "type": "palladium:projectile",
+            "properties": {
+                "hidden_in_gui" : true,
+                "list_index" : 0
+            },
             "entity_type": "marioaddonmod:mario_iceball",
             "inaccuracy": 0.2,
             "velocity": 0.75,
@@ -75,14 +165,14 @@
             ],
             "entity_data": {
                 "Damage": 4.0,
-                "Radius": 3,
-                "TickEffectTime": 300
+                "TickEffectTime": 160,
+                "Radius" : 3
             },
             "state": {
                 "unlocking": [
                     {
                         "type": "palladium:ability_unlocked",
-                        "ability": "better_iceball_dummy"
+                        "ability": "iceball_dummy_2"
                     }
                 ],
                 "enabling": {
@@ -95,7 +185,46 @@
 
         "ice_walk": {
             "type": "marioaddonmod:ice_walk",
+            "properties": {
+                "hidden_in_gui" : true,
+                "list_index" : 1
+            },
             "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "ice_walk_dummy_2"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "ice_walk_dummy"
+                    }
+                ],
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "toggle"
+                }
+            }
+        },
+        "ice_walk_2": {
+            "type": "marioaddonmod:ice_walk",
+            "properties": {
+                "hidden_in_gui" : true,
+                "list_index" : 1
+            },
+            "radius" : 4,
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "ice_walk_dummy_2"
+                    }
+                ],
                 "enabling": {
                     "type": "palladium:key_bind",
                     "behaviour": "toggle"
