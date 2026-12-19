@@ -7,8 +7,8 @@
             "first_tick_action": {
                 "type": "palladium:run_command",
                 "command": [
-                    "palladium data-attachment set entity @s mario:mega_mushroom_energy_bar 1000",
-                    "palladium superpower add mario:mega_mushroom_form @s",
+                    "palladium data-attachment set entity @s mario_giant_form:mega_mushroom_energy_bar 1000",
+                    "palladium superpower add mario_giant_form:mega_mushroom_form @s",
                     "clear @s marioaddonmod:mega_mushroom 1"
                 ]
             },

@@ -7,7 +7,8 @@
             "first_tick_action": {
                 "type": "palladium:run_command",
                 "command": [
-                    "palladium superpower add mario:mini_mushroom_form @s",
+                    "palladium superpower remove mario_replacable_form:all @s",
+                    "palladium superpower add mario_replacable_form:mini_mushroom_form @s",
                     "clear @s marioaddonmod:mini_mushroom 1"
                 ]
             },

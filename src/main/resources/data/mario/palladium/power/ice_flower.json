@@ -7,7 +7,8 @@
             "first_tick_action": {
                 "type": "palladium:run_command",
                 "command": [
-                    "palladium superpower add mario:ice_flower_form @s",
+                    "palladium superpower remove mario_replacable_form:all @s",
+                    "palladium superpower add mario_replacable_form:ice_flower_form @s",
                     "clear @s marioaddonmod:ice_flower 1"
                 ]
             },

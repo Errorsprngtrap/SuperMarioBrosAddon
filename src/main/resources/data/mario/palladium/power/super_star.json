@@ -7,8 +7,8 @@
             "first_tick_action": {
                 "type": "palladium:run_command",
                 "command": [
-                    "palladium data-attachment set entity @s mario:super_star_energy_bar 1000",
-                    "palladium superpower add mario:super_star_form @s",
+                    "palladium data-attachment set entity @s mario_superstar_form:super_star_energy_bar 1000",
+                    "palladium superpower add mario_superstar_form:super_star_form @s",
                     "clear @s marioaddonmod:super_star 1"
                 ]
             },
