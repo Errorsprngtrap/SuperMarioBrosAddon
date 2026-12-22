@@ -25,7 +25,10 @@ public class ModCreativeTabs {
                         output.accept(ModItems.TEST_ITEM);
                         output.accept(ModItems.TEST_ITEM_TWO);
 
-                        output.accept(ModBlocks.TEST_BLOCK);
+                        output.accept(ModBlocks.TOAD_HOUSE_FLOOR);
+                        output.accept(ModBlocks.TOAD_HOUSE_DOOR);
+
+
                         output.accept(ModItems.TEST_SWORD);
                         output.accept(ModItems.TEST_PICKAXE);
                         output.accept(ModItems.TEST_AXE);

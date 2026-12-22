@@ -65,6 +65,8 @@ public class ModModelProviders extends ModelProvider {
 
         itemModels.declareCustomModelItem(ModItems.ROCK.get());
         //blocks
-        blockModels.createTrivialCube(ModBlocks.TEST_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.TOAD_HOUSE_FLOOR.get());
+        blockModels.createDoor(ModBlocks.TOAD_HOUSE_DOOR.get());
+
     }
 }

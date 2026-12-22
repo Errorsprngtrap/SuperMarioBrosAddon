@@ -6,6 +6,7 @@
         "root": {
             "type": "palladium:dummy",
             "properties": {
+                "title" : "Ice Flower",
                 "icon": {
                     "type": "palladium:item",
                     "item": {
@@ -18,8 +19,8 @@
 
         "iceball_dummy": {
             "type": "palladium:dummy",
-
             "properties": {
+                "title" : "Ice Ball",
                 "icon": "mario:icon/iceball",
                 "description": "Let you throw iceball"
             },
@@ -36,6 +37,7 @@
         "iceball_dummy_2": {
             "type": "palladium:dummy",
             "properties": {
+                "title" : "Better Ice Ball",
                 "icon": "mario:icon/iceball",
                 "description": {
                     "locked": "You cannot throw better iceball yet",
@@ -59,10 +61,13 @@
 
         "ice_walk_dummy": {
             "type": "palladium:dummy",
-
             "properties": {
+                "title" : "Ice Walk",
                 "icon": "mario:icon/iceball",
-                "description": "Let you throw iceball"
+                "description": {
+                    "locked": "You can freeze water under you",
+                    "unlocked": "You cannot freeze water for now"
+                }
             },
             "state": {
                 "unlocking": {
@@ -82,10 +87,11 @@
         "ice_walk_dummy_2": {
             "type": "palladium:dummy",
             "properties": {
+                "title" : "Better Ice Walk",
                 "icon": "mario:icon/iceball",
                 "description": {
-                    "locked": "You cannot throw better iceball yet",
-                    "unlocked": "Allows the player to send more powerful iceball."
+                    "locked": "You can freeze water under you in a bigger radius",
+                    "unlocked": "will let you freeze water around ya on a bigger radius"
                 }
             },
             "state": {

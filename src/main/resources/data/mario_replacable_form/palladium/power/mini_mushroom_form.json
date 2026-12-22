@@ -3,13 +3,44 @@
     "icon": "minecraft:command_block",
     "persistent_data": true,
     "abilities": {
+        "root": {
+            "type": "palladium:dummy",
+            "properties": {
+                "title" : "Mini Mushroom",
+                "icon": {
+                    "type": "palladium:item",
+                    "item": {
+                        "id": "marioaddonmod:mini_mushroom"
+                    }
+                },
+                "description": "Your powered by the power of teh ice flower."
+            }
+        },
         "size": {
             "type": "palladium:size",
+            "properties": {
+                "title" : "Mini Mushroom Size",
+                "icon": "mario:icon/iceball",
+                "description": "Make ya small"
+            },
             "size": 0.25,
-            "size_change_type": "mario:mini_mushroom"
+            "size_change_type": "mario:mini_mushroom",
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "root"
+                    }
+                ]
+            }
         },
         "stats": {
             "type": "palladium:attribute_modifier",
+            "properties": {
+                "title" : "Mini Mushroom Stats Change",
+                "icon": "mario:icon/iceball",
+                "description": "Chnages teh player stats"
+            },
             "modifiers": [
                 {
                     "attribute": "minecraft:movement_speed",
@@ -36,7 +67,15 @@
                     "amount": -6,
                     "operation": "add_value"
                 }
-            ]
+            ],
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "root"
+                    }
+                ]
+            }
         }
     }
 }

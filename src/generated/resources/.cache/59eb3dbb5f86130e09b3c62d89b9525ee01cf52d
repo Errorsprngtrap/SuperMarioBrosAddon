@@ -1,4 +1,5 @@
-// 26.1.2	2026-12-01T12:14:12.6693402	Loot Tables
-439175185a1401a2c4115a56ee335d2550f4d238 data/marioaddonmod/loot_table/blocks/test_block.json
+// 26.1.2	2026-12-22T05:44:22.2329135	Loot Tables
+85e9ad94881ae1ab70a96c1b0434b11cd1136ed6 data/marioaddonmod/loot_table/blocks/toad_house_door.json
+dc17bfabc4f3ef8c224e52b6418c327683ddcf14 data/marioaddonmod/loot_table/blocks/toad_house_floor.json
 c5bbe427d9bf1b30eef2763ced12020341605582 data/marioaddonmod/loot_table/entities/cubemob.json
 91e4eb55f22db7b9963d659f9bf470d6bae77f14 data/marioaddonmod/loot_table/entities/puffball.json

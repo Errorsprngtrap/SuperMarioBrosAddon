@@ -14,6 +14,20 @@
         }
     },
     "abilities": {
+        "root": {
+            "type": "palladium:dummy",
+            "properties": {
+                "title" : "Red Star",
+                "icon": {
+                    "type": "palladium:item",
+                    "item": {
+                        "id": "marioaddonmod:red_star"
+                    }
+                },
+                "description": "Your powered by the power of the red star."
+            }
+        },
+
         "energy_remover": {
             "type": "palladium:command",
             "commands": [
@@ -53,7 +67,23 @@
         },
         "fly_dummy": {
             "type": "palladium:dummy",
+            "properties": {
+                "title" : "Red Star",
+                "icon": {
+                    "type": "palladium:item",
+                    "item": {
+                        "id": "marioaddonmod:red_star"
+                    }
+                },
+                "description": "You can fly."
+            },
             "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "root"
+                    }
+                ],
                 "enabling": {
                     "type": "palladium:flying"
                 }

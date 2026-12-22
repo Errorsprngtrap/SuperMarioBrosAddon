@@ -1,6 +1,7 @@
 package com.marioaddon.marioaddonmod.datagen;
 
 import com.marioaddon.marioaddonmod.MarioAddonMod;
+import com.marioaddon.marioaddonmod.block.ModBlocks;
 import com.marioaddon.marioaddonmod.tags.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -25,5 +26,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.INCORRECT_FOR_TEST_TOOL)
                 .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL)
                 .remove(ModTags.Blocks.NEEDS_TEST_TOOL);
+
+        tag(BlockTags.DOORS)
+                .add(ModBlocks.TOAD_HOUSE_DOOR.get());
     }
 }

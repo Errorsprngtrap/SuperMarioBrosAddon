@@ -74,9 +74,16 @@ public class ModEvents {
     @SubscribeEvent
     public static void registerDeath(LivingDeathEvent event) {
         LivingEntity livingEntity = event.getEntity();
+
         if (!livingEntity.level().isClientSide()){
             SuperpowerUtil.removeSuperpower(livingEntity,power ->
-                    power.unwrapKey().orElseThrow().identifier().getNamespace().equals("mario"));
+                    power.unwrapKey().orElseThrow().identifier().getNamespace().equals("mario_giant_form"));
+
+            SuperpowerUtil.removeSuperpower(livingEntity,power ->
+                    power.unwrapKey().orElseThrow().identifier().getNamespace().equals("mario_replacable_form"));
+
+            SuperpowerUtil.removeSuperpower(livingEntity,power ->
+                    power.unwrapKey().orElseThrow().identifier().getNamespace().equals("mario_superstar_form"));
         }
     }
 

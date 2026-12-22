@@ -3,8 +3,31 @@
     "icon": "minecraft:command_block",
     "persistent_data": true,
     "abilities": {
+        "root": {
+            "type": "palladium:dummy",
+            "properties": {
+                "title" : "Super Mushroom",
+                "icon": {
+                    "type": "palladium:item",
+                    "item": {
+                        "id": "marioaddonmod:super_mushroom"
+                    }
+                },
+                "description": "Your powered by the power of the super mushroom."
+            }
+        },
         "stats": {
             "type": "palladium:attribute_modifier",
+            "properties": {
+                "title" : "Super Mushroom Stats Change",
+                "icon": {
+                    "type": "palladium:item",
+                    "item": {
+                        "id": "marioaddonmod:super_mushroom"
+                    }
+                },
+                "description": "Improve your stats."
+            },
             "modifiers": [
                 {
                     "attribute": "minecraft:movement_speed",
@@ -26,7 +49,15 @@
                     "amount": 6,
                     "operation": "add_value"
                 }
-            ]
+            ],
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "root"
+                    }
+                ]
+            }
         }
     }
 }
