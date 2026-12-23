@@ -27,8 +27,7 @@ import org.jspecify.annotations.Nullable;
 public class GiftBoxSmall extends BaseEntityBlock {
     public static final VoxelShape SHAPE = Block.box(0,0,0,1,1,1);
     public static final MapCodec<GiftBoxSmall> CODEC = simpleCodec(GiftBoxSmall::new);
-    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
-
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public GiftBoxSmall(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
@@ -71,7 +70,7 @@ public class GiftBoxSmall extends BaseEntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
     @Override

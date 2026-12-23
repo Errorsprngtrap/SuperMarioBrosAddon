@@ -9,10 +9,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 public class GiftBoxSmallScreen extends AbstractContainerScreen<GiftBoxSmallMenu> {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID, "textures/gui/giftbox/giftbox_small.png");
+    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID, "textures/gui/giftbox/giftbox_small_ui.png");
 
     public GiftBoxSmallScreen(GiftBoxSmallMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title);
+        super(menu, inventory, title,176,133);
     }
 
     @Override

@@ -1,9 +1,11 @@
-// 26.1.2	2026-12-22T05:37:01.6478145	Model Definitions - marioaddonmod
+// 26.1.2	2026-12-23T14:37:06.073784	Model Definitions - marioaddonmod
+3710b8114fcddaa63b341a25dd05cdbead938988 assets/marioaddonmod/blockstates/giftbox_small.json
 ea1c7b8b907231db0d76fa97f8f301b630bb4aac assets/marioaddonmod/blockstates/toad_house_door.json
 76eb4e936df6dcdd25bdd1dc29fdaed0d5e56799 assets/marioaddonmod/blockstates/toad_house_floor.json
 ec832ecd685a3e01b62824ae83206821f4b02ae5 assets/marioaddonmod/items/cuibemob_spawn_egg.json
 5120614678480552f7d17f0d441ee4aa9df31908 assets/marioaddonmod/items/fire_flower.json
 1a79f258183a075a71ebd6cbc5a4b4f32ae7a64c assets/marioaddonmod/items/ghost_shroom.json
+dd0b29d8f5b98276a5e65e7c9e81f4ddb0f76340 assets/marioaddonmod/items/giftbox_small.json
 7bdea809ac9aca30ad01bb39cfbe1edf307f1028 assets/marioaddonmod/items/girffe_spawn_egg.json
 59c5da94822fffcd82f2a53f515bdf63e430206e assets/marioaddonmod/items/gold_flower.json
 71de19119ea9f92694ccf08ee900526b5c2064db assets/marioaddonmod/items/ice_flower.json
@@ -32,6 +34,7 @@ eb0b2cdc66fb7be50c6a53b4ad09f44d82a7dc2b assets/marioaddonmod/items/test_shovel.
 a020c4b5149a290cb558f17f501a1a015dd4cced assets/marioaddonmod/items/toad_house_floor.json
 29f83bc492c353accf4973a0063696a15e618c7d assets/marioaddonmod/items/warturtle_armor.json
 4c8e1793093032431839d2a2afd6b1d62e0f6ecb assets/marioaddonmod/items/war_turtle_spawn_egg.json
+50b5b0a126760f4599604cf103b6fbf375bf891a assets/marioaddonmod/models/block/giftbox_small.json
 a6077d8d327d5fa2c727e5365383bfc383557edf assets/marioaddonmod/models/block/toad_house_door_bottom_left.json
 0c528dc3f1f480026f07a12e3005c51569d7946d assets/marioaddonmod/models/block/toad_house_door_bottom_left_open.json
 d751404e815d7723d4f5881032577f4463decba3 assets/marioaddonmod/models/block/toad_house_door_bottom_right.json

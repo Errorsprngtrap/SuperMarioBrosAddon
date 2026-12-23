@@ -24,7 +24,8 @@ public class ModDataGenerators {
         generator.addProvider(true,new ModModelProviders(packoutput));
         generator.addProvider(true, new LootTableProvider(packoutput, Collections.emptySet(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK),
-                        new LootTableProvider.SubProviderEntry(ModEntitiesLootTableProvider::new, LootContextParamSets.ENTITY)),
+                        new LootTableProvider.SubProviderEntry(ModEntitiesLootTableProvider::new, LootContextParamSets.ENTITY),
+                        new LootTableProvider.SubProviderEntry(ModChestLootTableProvider::new, LootContextParamSets.CHEST)),
                 lookupProvider)
         );
         generator.addProvider(true,new ModBlockTagProvider(packoutput, lookupProvider));

@@ -30,24 +30,24 @@ public class GiftBoxSmallMenu extends AbstractContainerMenu {
         this.giftBoxEntity = (GiftBoxSmallEntity)blockEntity;
         this.level = blockEntity.getLevel();
 
-        addPlayerHotbar(inventory);
+        addPlayerInventory(inventory);
         addPlayerHotbar(inventory);
 
-        addSlot(new ResourceHandlerSlot(itemStacksHandler,itemStacksHandler::set,0,79,19));
+        addSlot(new ResourceHandlerSlot(itemStacksHandler,itemStacksHandler::set,0,80,20));
     }
 
     //playerInventorty
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i1 = 0; i1 < 3; i1++) {
             for (int k1 = 0; k1 < 9; k1++) {
-                this.addSlot(new Slot(playerInventory, k1 + i1 * 9 + 9, 8 + k1 * 18, 102 + i1 * 18 + -18));
+                this.addSlot(new Slot(playerInventory, k1 + i1 * 9 + 9, 8 + k1 * 18, 69 + i1 * 18 + -18));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int j1 = 0; j1 < 9; j1++) {
-            this.addSlot(new Slot(playerInventory, j1, 8 + j1 * 18, 142));
+            this.addSlot(new Slot(playerInventory, j1, 8 + j1 * 18, 109));
         }
     }
 
