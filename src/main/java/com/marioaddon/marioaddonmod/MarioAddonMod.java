@@ -3,6 +3,7 @@ package com.marioaddon.marioaddonmod;
 import com.marioaddon.marioaddonmod.CustomAbilities.ModAbilities;
 import com.marioaddon.marioaddonmod.attachmenttype.ModAttachmentType;
 import com.marioaddon.marioaddonmod.block.ModBlocks;
+import com.marioaddon.marioaddonmod.block.entity.ModBlockEntities;
 import com.marioaddon.marioaddonmod.component.ModDataComponentTypes;
 import com.marioaddon.marioaddonmod.creativetab.ModCreativeTabs;
 import com.marioaddon.marioaddonmod.effect.ModEffects;
@@ -13,6 +14,7 @@ import com.marioaddon.marioaddonmod.menu.ModMenuTypes;
 import com.marioaddon.marioaddonmod.particles.ModParticles;
 import com.marioaddon.marioaddonmod.potion.ModPotion;
 import com.marioaddon.marioaddonmod.sound.ModSounds;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -61,6 +63,8 @@ public class MarioAddonMod {
         ModAbilities.register(modEventBus);
 
         ModLootModifiers.register(modEventBus);
+
+        ModBlockEntities.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

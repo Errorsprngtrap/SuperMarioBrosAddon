@@ -1,6 +1,7 @@
 package com.marioaddon.marioaddonmod.menu;
 
 import com.marioaddon.marioaddonmod.MarioAddonMod;
+import com.marioaddon.marioaddonmod.menu.custom.GiftBoxSmallMenu;
 import com.marioaddon.marioaddonmod.menu.custom.WarTurtleMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -16,6 +17,9 @@ public class ModMenuTypes {
 
     public static final DeferredHolder<MenuType<?>,MenuType<WarTurtleMenu>> WARTURTLE_MENU =
             registerMenuTypes("warturtle_menu",WarTurtleMenu::create);
+
+    public static final DeferredHolder<MenuType<?>,MenuType<GiftBoxSmallMenu>> GIFTBOX_SMALL_MENU =
+            registerMenuTypes("giftbox_small_menu",GiftBoxSmallMenu::new);
 
     private static <T extends AbstractContainerMenu>DeferredHolder<MenuType<?>,MenuType<T>> registerMenuTypes(String name, IContainerFactory<T> factory) {
 return MENUS.register(name,()-> IMenuTypeExtension.create(factory));

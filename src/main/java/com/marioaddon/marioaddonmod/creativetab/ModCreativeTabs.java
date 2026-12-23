@@ -27,6 +27,7 @@ public class ModCreativeTabs {
 
                         output.accept(ModBlocks.TOAD_HOUSE_FLOOR);
                         output.accept(ModBlocks.TOAD_HOUSE_DOOR);
+                        output.accept(ModBlocks.GIFTBOX_SMALL);
 
 
                         output.accept(ModItems.TEST_SWORD);

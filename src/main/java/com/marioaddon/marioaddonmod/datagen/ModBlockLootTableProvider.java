@@ -17,6 +17,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(ModBlocks.TOAD_HOUSE_FLOOR.get());
+        dropSelf(ModBlocks.GIFTBOX_SMALL.get());
+
         add(ModBlocks.TOAD_HOUSE_DOOR.get(),this::createDoorTable);
 
     }

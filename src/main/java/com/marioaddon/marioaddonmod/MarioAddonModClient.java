@@ -19,6 +19,7 @@ import com.marioaddon.marioaddonmod.entity.client.WarTurtle.WarTurtleModel;
 import com.marioaddon.marioaddonmod.entity.client.WarTurtle.WarTurtleRenderer;
 import com.marioaddon.marioaddonmod.keymapping.ModKeyMappings;
 import com.marioaddon.marioaddonmod.menu.ModMenuTypes;
+import com.marioaddon.marioaddonmod.menu.custom.GiftBoxSmallScreen;
 import com.marioaddon.marioaddonmod.menu.custom.WarTurtleScreen;
 import com.marioaddon.marioaddonmod.networking.packet.TestPacketC2S;
 import com.marioaddon.marioaddonmod.particles.ModParticles;
@@ -88,6 +89,8 @@ public class MarioAddonModClient {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event){
         event.register(ModMenuTypes.WARTURTLE_MENU.get(),WarTurtleScreen::new);
+        event.register(ModMenuTypes.GIFTBOX_SMALL_MENU.get(), GiftBoxSmallScreen::new);
+
     }
 
     //Custom category

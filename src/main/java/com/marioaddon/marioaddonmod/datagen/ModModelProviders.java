@@ -8,6 +8,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.data.PackOutput;
 
 public class ModModelProviders extends ModelProvider {
@@ -67,6 +68,6 @@ public class ModModelProviders extends ModelProvider {
         //blocks
         blockModels.createTrivialCube(ModBlocks.TOAD_HOUSE_FLOOR.get());
         blockModels.createDoor(ModBlocks.TOAD_HOUSE_DOOR.get());
-
+        blockModels.createHorizontallyRotatedBlock(ModBlocks.GIFTBOX_SMALL.get(), TexturedModel.COLUMN);
     }
 }

@@ -1,6 +1,7 @@
 package com.marioaddon.marioaddonmod.block;
 
 import com.marioaddon.marioaddonmod.MarioAddonMod;
+import com.marioaddon.marioaddonmod.block.custom.GiftBoxSmall;
 import com.marioaddon.marioaddonmod.item.ModItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
@@ -24,10 +25,15 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> TOAD_HOUSE_DOOR = registerBlock(
             "toad_house_door",
-            properties -> new DoorBlock(BlockSetType.IRON,
+            properties -> new DoorBlock(BlockSetType.OAK,
             properties.strength(3.0F).noOcclusion()
                     .ignitedByLava().pushReaction(PushReaction.DESTROY)
             )
+    );
+
+    public static final DeferredBlock<Block> GIFTBOX_SMALL = registerBlock(
+            "giftbox_small",
+            properties -> new GiftBoxSmall(properties)
     );
 
     //Register Block Item

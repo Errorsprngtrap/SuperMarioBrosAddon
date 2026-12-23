@@ -34,7 +34,7 @@
         "detransform": {
             "type": "palladium:command",
             "first_tick_commands": [
-                "palladium superpower remove mario:super_star_form @s"
+                "palladium superpower remove mario_superstar_form:super_star_form @s"
             ],
             "state": {
                 "enabling": {

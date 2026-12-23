@@ -17,7 +17,7 @@
         "energy_remover": {
         "type": "palladium:command",
         "commands": [
-            "palladium data-attachment subtract entity @s mario:mega_mushroom_energy_bar 1"
+            "palladium data-attachment subtract entity @s mario_giant_form:mega_mushroom_energy_bar 1"
         ],
         "state": {
             "enabling": {
