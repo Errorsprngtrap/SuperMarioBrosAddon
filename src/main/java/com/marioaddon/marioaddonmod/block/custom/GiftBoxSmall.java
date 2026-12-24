@@ -27,13 +27,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class GiftBoxSmall extends BaseEntityBlock implements RandomizableContainer {
+public class GiftBoxSmall extends BaseEntityBlock {
     public static final VoxelShape SHAPE = Block.box(0,0,0,1,1,1);
     public static final MapCodec<GiftBoxSmall> CODEC = simpleCodec(GiftBoxSmall::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-
-    protected @Nullable ResourceKey<LootTable> lootTable;
-    protected long lootTableSeed = 0L;
 
     public GiftBoxSmall(Properties properties) {
         super(properties);
@@ -83,76 +80,5 @@ public class GiftBoxSmall extends BaseEntityBlock implements RandomizableContain
     @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-    }
-
-    //container related
-    @Override
-    public void setLootTable(@Nullable ResourceKey<LootTable> lootTable) {
-        this.lootTable = lootTable;
-    }
-
-    @Override
-    public long getLootTableSeed() {
-        return this.lootTable;
-    }
-
-    @Override
-    public void setLootTableSeed(long lootTableSeed) {
-        this.lootTableSeed = lootTableSeed;
-    }
-
-    @Override
-    public BlockPos getBlockPos() {
-        return null;
-    }
-
-    @Override
-    public @Nullable Level getLevel() {
-        return null;
-    }
-
-    @Override
-    public int getContainerSize() {
-        return 0;
-    }
-
-    @Override
-    public boolean isEmpty() {
-        return false;
-    }
-
-    @Override
-    public ItemStack getItem(int slot) {
-        return null;
-    }
-
-    @Override
-    public ItemStack removeItem(int slot, int count) {
-        return null;
-    }
-
-    @Override
-    public ItemStack removeItemNoUpdate(int slot) {
-        return null;
-    }
-
-    @Override
-    public void setItem(int slot, ItemStack itemStack) {
-
-    }
-
-    @Override
-    public void setChanged() {
-
-    }
-
-    @Override
-    public boolean stillValid(Player player) {
-        return false;
-    }
-
-    @Override
-    public void clearContent() {
-
     }
 }

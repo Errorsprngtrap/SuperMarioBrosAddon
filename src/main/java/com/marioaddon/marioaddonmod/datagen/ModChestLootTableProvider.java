@@ -38,8 +38,8 @@ public class ModChestLootTableProvider extends LootTableProvider {
                     ),LootTable.lootTable()
                             .withPool(LootPool.lootPool()
                                     .setRolls(ConstantValue.exactly(3))
-                                    .add(LootItem.lootTableItem(ModItems.TEST_AXE))
-                                    .add(LootItem.lootTableItem(ModItems.TEST_BOOTS))
+                                    .add(LootItem.lootTableItem(ModItems.TEST_ITEM))
+                                    .add(LootItem.lootTableItem(ModItems.TEST_ITEM))
                             )
             );
         }
