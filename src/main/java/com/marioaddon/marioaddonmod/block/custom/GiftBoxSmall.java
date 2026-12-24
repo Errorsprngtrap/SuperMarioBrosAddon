@@ -51,6 +51,7 @@ public class GiftBoxSmall extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof GiftBoxSmallEntity giftBoxSmallEntity) {
+            giftBoxSmallEntity.unpackLootTable(player);
             player.openMenu(new SimpleMenuProvider(giftBoxSmallEntity, Component.translatable("block.marioaddonmod.giftbox_small")),pos);
             return InteractionResult.SUCCESS;
         }
@@ -61,6 +62,7 @@ public class GiftBoxSmall extends BaseEntityBlock {
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack toolStack, boolean willHarvest, FluidState fluid) {
         if(level.getBlockEntity(pos) instanceof GiftBoxSmallEntity giftBoxSmallEntity) {
+            giftBoxSmallEntity.unpackLootTable(player);
             giftBoxSmallEntity.drops();
             level.updateNeighbourForOutputSignal(pos, this);
         }

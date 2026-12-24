@@ -40,9 +40,6 @@ import org.jspecify.annotations.Nullable;
 public class GiftBoxSmallEntity extends BlockEntity implements MenuProvider {
     protected @Nullable ResourceKey<LootTable> lootTable;
     private long lootTableSeed;
-    private static final String LOOT_TABLE_TAG = "LootTable";
-    private static final String LOOT_TABLE_SEED_TAG = "LootTableSeed";
-    private ItemStack item = ItemStack.EMPTY;
 
     public GiftBoxSmallEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.GIFTBOX_SMALL.get(), worldPosition, blockState);
@@ -69,20 +66,22 @@ public class GiftBoxSmallEntity extends BlockEntity implements MenuProvider {
         ItemStack itemGot = null;
 
         if (this.lootTable != null) {
-            LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(this.lootTable);
-            Level level = this.getLevel();
-
             if (player instanceof ServerPlayer serverPlayer) {
                 CriteriaTriggers.GENERATE_LOOT.trigger(serverPlayer, this.lootTable);
             }
 
             if (level instanceof ServerLevel serverLevel) {
+                LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(this.lootTable);
+                Level level = this.getLevel();
+
                 LootParams params = new LootParams.Builder(serverLevel)
                         .withParameter(LootContextParams.ORIGIN,Vec3.atCenterOf(this.worldPosition))
                         .create(LootContextParamSets.CHEST);
                 ;
                 ObjectArrayList<ItemStack> loot = lootTable.getRandomItems(params);
-                itemGot = loot.get(0);
+                if (!loot.isEmpty()) {
+                    itemGot = loot.getFirst();
+                }
             }
 
             if (itemGot != null){
@@ -140,20 +139,14 @@ public class GiftBoxSmallEntity extends BlockEntity implements MenuProvider {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putChild("inventory",inventory);
-        if (!this.trySaveLootTable(output) && !this.item.isEmpty()) {
-            output.store("item", ItemStack.CODEC, this.item);
-        }
+        this.trySaveLootTable(output);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         input.child("inventory").ifPresent(inventory::deserialize);
-        if (!this.tryLoadLootTable(input)) {
-            this.item = input.read("item", ItemStack.CODEC).orElse(ItemStack.EMPTY);
-        } else {
-            this.item = ItemStack.EMPTY;
-        }
+        this.tryLoadLootTable(input);
     }
 
     //Synch
