@@ -42,6 +42,7 @@ public class GiftBoxSmallEntity extends BlockEntity implements MenuProvider {
     private long lootTableSeed;
     private static final String LOOT_TABLE_TAG = "LootTable";
     private static final String LOOT_TABLE_SEED_TAG = "LootTableSeed";
+    private ItemStack item = ItemStack.EMPTY;
 
     public GiftBoxSmallEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.GIFTBOX_SMALL.get(), worldPosition, blockState);
@@ -91,45 +92,6 @@ public class GiftBoxSmallEntity extends BlockEntity implements MenuProvider {
             }
 
         }
-
-//        Level level = this.getLevel();
-//        BlockPos worldPosition = this.getBlockPos();
-//        ResourceKey<LootTable> lootTableKey = lootTable;
-
-//        if (lootTableKey != null && level != null && level.getServer() != null) {
-//            LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(lootTableKey);
-//            if (player instanceof ServerPlayer) {
-//                CriteriaTriggers.GENERATE_LOOT.trigger((ServerPlayer)player, lootTableKey);
-//            }
-//        }
-//
-//        this.setLootTable(null);
-//
-//        LootParams.Builder params = new LootParams.Builder((ServerLevel)level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition));
-//        if (player != null) {
-//            params.withLuck(player.getLuck()).withParameter(LootContextParams.THIS_ENTITY, player);
-//        }
-//        ObjectArrayList<ItemStack> loot = lootTable.getRandomItems(params, this.lootTableSeed);
-
-
-
-//        Level level = this.getLevel();
-//        BlockPos worldPosition = this.getBlockPos();
-//        ResourceKey<LootTable> lootTableKey = this.getLootTable();
-//        if (lootTableKey != null && level != null && level.getServer() != null) {
-//            LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(lootTableKey);
-//            if (player instanceof ServerPlayer) {
-//                CriteriaTriggers.GENERATE_LOOT.trigger((ServerPlayer)player, lootTableKey);
-//            }
-//
-//            this.setLootTable(null);
-//            LootParams.Builder params = new LootParams.Builder((ServerLevel)level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition));
-//            if (player != null) {
-//                params.withLuck(player.getLuck()).withParameter(LootContextParams.THIS_ENTITY, player);
-//            }
-//
-//            lootTable.fill(this, params.create(LootContextParamSets.CHEST), this.getLootTableSeed());
-//        }
     }
 
 
@@ -155,16 +117,43 @@ public class GiftBoxSmallEntity extends BlockEntity implements MenuProvider {
     }
 
     //save
+    private boolean trySaveLootTable(ValueOutput base) {
+        if (this.lootTable == null) {
+            return false;
+        } else {
+            base.store("LootTable", LootTable.KEY_CODEC, this.lootTable);
+            if (this.lootTableSeed != 0L) {
+                base.putLong("LootTableSeed", this.lootTableSeed);
+            }
+
+            return true;
+        }
+    }
+
+    private boolean tryLoadLootTable(ValueInput input) {
+        this.lootTable = input.read("LootTable", LootTable.KEY_CODEC).orElse(null);
+        this.lootTableSeed = input.getLongOr("LootTableSeed", 0L);
+        return this.lootTable != null;
+    }
+
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putChild("inventory",inventory);
+        if (!this.trySaveLootTable(output) && !this.item.isEmpty()) {
+            output.store("item", ItemStack.CODEC, this.item);
+        }
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         input.child("inventory").ifPresent(inventory::deserialize);
+        if (!this.tryLoadLootTable(input)) {
+            this.item = input.read("item", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        } else {
+            this.item = ItemStack.EMPTY;
+        }
     }
 
     //Synch
