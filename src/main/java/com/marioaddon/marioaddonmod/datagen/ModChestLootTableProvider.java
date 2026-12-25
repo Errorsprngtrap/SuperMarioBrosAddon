@@ -34,14 +34,27 @@ public class ModChestLootTableProvider extends LootTableProvider {
         public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> biConsumer) {
             biConsumer.accept(
                     ResourceKey.create(
-                            Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID, "example_loot_table")
+                            Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID, "chests/toad_house")
                     ),LootTable.lootTable()
                             .withPool(LootPool.lootPool()
-                                    .setRolls(ConstantValue.exactly(3))
-                                    .add(LootItem.lootTableItem(ModItems.TEST_ITEM))
-                                    .add(LootItem.lootTableItem(ModItems.TEST_ITEM))
+                                    .setRolls(ConstantValue.exactly(1))
+                                    .add(LootItem.lootTableItem(ModItems.SUPER_MUSHROOM).setWeight(25))
+                                    .add(LootItem.lootTableItem(ModItems.MINI_MUSHROOM).setWeight(8))
+                                    .add(LootItem.lootTableItem(ModItems.ICE_FLOWER).setWeight(15))
+                                    .add(LootItem.lootTableItem(ModItems.FIRE_FLOWER).setWeight(15))
                             )
             );
+
+            biConsumer.accept(
+                    ResourceKey.create(
+                            Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID, "chests/mega_mushroom_toad_house")
+                    ),LootTable.lootTable()
+                            .withPool(LootPool.lootPool()
+                                    .setRolls(ConstantValue.exactly(1))
+                                    .add(LootItem.lootTableItem(ModItems.MEGA_MUSHROOM))
+                            )
+            );
+
         }
     }
 }
