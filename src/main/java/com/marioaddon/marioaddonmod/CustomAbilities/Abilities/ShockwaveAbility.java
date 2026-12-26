@@ -12,6 +12,7 @@ import net.minecraft.gizmos.Gizmos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.Level;
@@ -27,6 +28,7 @@ import net.threetag.palladium.power.ability.*;
 import net.threetag.palladium.power.energybar.EnergyBarUsage;
 import net.threetag.palladium.util.PalladiumCodecs;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ShockwaveAbility extends Ability {
@@ -90,19 +92,36 @@ public class ShockwaveAbility extends Ability {
         AABB box = previousBox.deflate(
                 this.range.get(dataContext) / 4, 0, this.range.get(dataContext) / 4
         );
+        if(entity.level().isClientSide()){
+            if (Config.DEBUG.getAsBoolean()) {
+                Gizmos.cuboid(box, GizmoStyle.stroke(0xFFFF0000))
+                        .persistForMillis(1000);
+            }
+            return;
+        }
+
         if(entity.level() instanceof ServerLevel serverLevel) {
             RandomSource random = entity.getRandom();
             int fallingBlocks = 0;
+            int maxBlocks = 64;
             int y = Mth.floor(box.minY) - 1;
+            double radius = (box.maxX - box.minX) / 2.0;
+            double radiusSqr = radius * radius;
+
+            List<BlockPos> candidates = new ArrayList<>();
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
             for(int x = Mth.floor(box.minX); x <= Mth.floor(box.maxX); ++x) {
                 for (int z = Mth.floor(box.minZ); z <= Mth.floor(box.maxZ); ++z) {
-                    if(fallingBlocks >= 64){
-                        return;
-                    }
 
+                    double dx = x + 0.5 - entity.getX();
+                    double dz = z + 0.5 - entity.getZ();
+                    if (dx * dx + dz * dz > radiusSqr) {
+                        continue;
+                    }
                     pos.set(x, y, z);
+
+                    candidates.add(pos.immutable());
                     BlockState state = serverLevel.getBlockState(pos);
                     if (!state.isAir() && !state.liquid() && !(state.getDestroySpeed(serverLevel, pos) < 0.0F) && !state.getCollisionShape(serverLevel, pos).isEmpty()) {
                         BlockPos blockPos = pos.immutable();
@@ -110,26 +129,32 @@ public class ShockwaveAbility extends Ability {
                             serverLevel.destroyBlock(blockPos, true);
                             continue;
                         }
-
-                        serverLevel.levelEvent(2001, blockPos, Block.getId(state));
-                        FallingBlockEntity fallingBlock = FallingBlockEntity.fall(serverLevel, blockPos, state);
-                        Vec3 away = Vec3.atCenterOf(blockPos).subtract(entity.getX(), (double)0.0F, entity.getZ());
-                        Vec3 direction = new Vec3(away.x, (double)0.0F, away.z);
-                        direction = direction.lengthSqr() < 1.0E-4 ? (new Vec3((double)(random.nextFloat() - 0.5F), (double)0.0F, (double)(random.nextFloat() - 0.5F))).normalize() : direction.normalize();
-                        double speed = 0.3 + (double)random.nextFloat() * 0.3;
-                        fallingBlock.setDeltaMovement(direction.x * speed, (double)0.25F + (double)random.nextFloat() * (double)0.25F, direction.z * speed);
-                        ++fallingBlocks;
-
-
                     }
                 }
+                ;
 
-            }
+                Util.shuffle(candidates, random);
 
-        }else{
-            if (Config.DEBUG.getAsBoolean()) {
-                Gizmos.cuboid(box, GizmoStyle.stroke(0xFF8800))
-                        .persistForMillis(1000);
+                int count = Math.min(maxBlocks, candidates.size());
+                for (int i = 0; i < count; i++) {
+                    BlockPos blockPos = candidates.get(i);
+                    BlockState state = serverLevel.getBlockState(blockPos);
+                    if(fallingBlocks >= maxBlocks){
+                        return;
+                    }
+
+                    serverLevel.levelEvent(2001, blockPos, Block.getId(state));
+                    FallingBlockEntity fallingBlock = FallingBlockEntity.fall(serverLevel, blockPos, state);
+                    Vec3 away = Vec3.atCenterOf(blockPos).subtract(entity.getX(), (double)0.0F, entity.getZ());
+                    Vec3 direction = new Vec3(away.x, (double)0.0F, away.z);
+                    direction = direction.lengthSqr() < 1.0E-4 ? (new Vec3((double)(random.nextFloat() - 0.5F), (double)0.0F, (double)(random.nextFloat() - 0.5F))).normalize() : direction.normalize();
+                    double speed = 0.3 + (double)random.nextFloat() * 0.3;
+                    fallingBlock.setDeltaMovement(direction.x * speed, (double)0.25F + (double)random.nextFloat() * (double)0.25F, direction.z * speed);
+                    ++fallingBlocks;
+                }
+
+
+
             }
         }
     }
