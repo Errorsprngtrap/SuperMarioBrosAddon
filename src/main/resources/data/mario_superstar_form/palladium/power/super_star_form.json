@@ -58,14 +58,8 @@
             "type": "palladium:attribute_modifier",
             "modifiers": {
                 "attribute": "minecraft:attack_damage",
-                "amount": 10,
+                "amount": 2,
                 "operation": "add_value"
-            },
-            "state": {
-                "enabling": {
-                    "type": "palladium:key_bind",
-                    "behaviour": "toggle"
-                }
             }
         },
         "invincibility" : {
