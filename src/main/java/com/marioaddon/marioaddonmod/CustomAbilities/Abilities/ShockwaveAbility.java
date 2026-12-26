@@ -81,59 +81,55 @@ public class ShockwaveAbility extends Ability {
                 }
             }
 
-            sendingBlockFlying(ZoneDamage,entity);
+            sendingBlockFlying(ZoneDamage,entity,context);
         }
         return super.tick(entity, abilityInstance, enabled);
     }
 
-    private void sendingBlockFlying(AABB previousBox,LivingEntity entity) {
-        Level var4 = entity.level();
-        if (var4 instanceof ServerLevel) {
-            ServerLevel level = (ServerLevel)var4;
+    private void sendingBlockFlying(AABB previousBox,LivingEntity entity,DataContext dataContext) {
+        AABB box = previousBox.deflate(
+                this.range.get(dataContext) / 4, 0, this.range.get(dataContext) / 4
+        );
+        if(entity.level() instanceof ServerLevel serverLevel) {
             RandomSource random = entity.getRandom();
             int fallingBlocks = 0;
-            int minX = Mth.floor(previousBox.minX);
-            int minY = Mth.floor(previousBox.minY);
-            int minZ = Mth.floor(previousBox.minZ);
-            int maxX = Mth.floor(previousBox.maxX);
-            int maxY = Mth.floor(previousBox.maxY);
-            int maxZ = Mth.floor(previousBox.maxZ);
-            int prevMinX = Mth.floor(previousBox.minX);
-            int prevMinY = Mth.floor(previousBox.minY);
-            int prevMinZ = Mth.floor(previousBox.minZ);
-            int prevMaxX = Mth.ceil(previousBox.maxX) - 1;
-            int prevMaxY = Mth.ceil(previousBox.maxY) - 1;
-            int prevMaxZ = Mth.ceil(previousBox.maxZ) - 1;
+            int y = Mth.floor(box.minY) - 1;
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
-            for(int x = minX; x <= maxX; ++x) {
-                for (int y = minY; y <= maxY; ++y) {
-                    boolean insidePrevious = x >= prevMinX && x <= prevMaxX && y >= prevMinY && y <= prevMaxY;
+            for(int x = Mth.floor(box.minX); x <= Mth.floor(box.maxX); ++x) {
+                for (int z = Mth.floor(box.minZ); z <= Mth.floor(box.maxZ); ++z) {
+                    if(fallingBlocks >= 64){
+                        return;
+                    }
 
-                    for (int z = minZ; z <= maxZ; ++z) {
-                        if (insidePrevious && z >= prevMinZ && z <= prevMaxZ) {
-                            z = prevMaxZ;
-                        } else {
-                            pos.set(x, y, z);
-                            BlockState state = level.getBlockState(pos);
-                            if (!state.isAir() && !state.liquid() && !(state.getDestroySpeed(level, pos) < 0.0F) && !state.getCollisionShape(level, pos).isEmpty()) {
-                                BlockPos blockPos = pos.immutable();
-                                if (!state.hasBlockEntity() && fallingBlocks < 64) {
-                                    level.levelEvent(2001, blockPos, Block.getId(state));
-                                    FallingBlockEntity fallingBlock = FallingBlockEntity.fall(level, blockPos, state);
-                                    Vec3 away = Vec3.atCenterOf(blockPos).subtract(entity.getX(), (double)0.0F, entity.getZ());
-                                    Vec3 direction = new Vec3(away.x, (double)0.0F, away.z);
-                                    direction = direction.lengthSqr() < 1.0E-4 ? (new Vec3((double)(random.nextFloat() - 0.5F), (double)0.0F, (double)(random.nextFloat() - 0.5F))).normalize() : direction.normalize();
-                                    double speed = 0.3 + (double)random.nextFloat() * 0.3;
-                                    fallingBlock.setDeltaMovement(direction.x * speed, (double)0.25F + (double)random.nextFloat() * (double)0.25F, direction.z * speed);
-                                    ++fallingBlocks;
-                                } else {
-                                    level.destroyBlock(blockPos, true);
-                                }
-                            }
+                    pos.set(x, y, z);
+                    BlockState state = serverLevel.getBlockState(pos);
+                    if (!state.isAir() && !state.liquid() && !(state.getDestroySpeed(serverLevel, pos) < 0.0F) && !state.getCollisionShape(serverLevel, pos).isEmpty()) {
+                        BlockPos blockPos = pos.immutable();
+                        if (state.hasBlockEntity()) {
+                            serverLevel.destroyBlock(blockPos, true);
+                            continue;
                         }
+
+                        serverLevel.levelEvent(2001, blockPos, Block.getId(state));
+                        FallingBlockEntity fallingBlock = FallingBlockEntity.fall(serverLevel, blockPos, state);
+                        Vec3 away = Vec3.atCenterOf(blockPos).subtract(entity.getX(), (double)0.0F, entity.getZ());
+                        Vec3 direction = new Vec3(away.x, (double)0.0F, away.z);
+                        direction = direction.lengthSqr() < 1.0E-4 ? (new Vec3((double)(random.nextFloat() - 0.5F), (double)0.0F, (double)(random.nextFloat() - 0.5F))).normalize() : direction.normalize();
+                        double speed = 0.3 + (double)random.nextFloat() * 0.3;
+                        fallingBlock.setDeltaMovement(direction.x * speed, (double)0.25F + (double)random.nextFloat() * (double)0.25F, direction.z * speed);
+                        ++fallingBlocks;
+
+
                     }
                 }
+
+            }
+
+        }else{
+            if (Config.DEBUG.getAsBoolean()) {
+                Gizmos.cuboid(box, GizmoStyle.stroke(0xFF8800))
+                        .persistForMillis(1000);
             }
         }
     }
