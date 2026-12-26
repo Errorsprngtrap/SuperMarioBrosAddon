@@ -13,10 +13,6 @@
             }
         }
     },
-    "theme":{
-        "type": "palladium:play_sound",
-        "sound": "marioaddonmod:starman_theme"
-    },
     "abilities": {
         "energy_remover": {
             "type": "palladium:command",
@@ -34,6 +30,12 @@
                     "compare_to": 0
                 }
             }
+        },
+        "theme": {
+            "type": "palladium:play_sound",
+            "sound": "marioaddonmod:super_star_theme",
+            "looping": true,
+            "follow_entity": true
         },
         "detransform": {
             "type": "palladium:command",

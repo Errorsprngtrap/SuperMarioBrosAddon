@@ -1,0 +1,8 @@
+{
+    "trails": {
+        "mario_superstar_form:super_star_trails": {
+            "type": "palladium:ability_enabled",
+            "ability": "invincibility"
+        }
+    }
+}
