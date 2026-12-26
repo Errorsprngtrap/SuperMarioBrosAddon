@@ -18,7 +18,8 @@ public class ModSoundsProvider extends SoundDefinitionsProvider {
 
     @Override
     public void registerSounds() {
-        add(ModSounds.CUBEMOB_HURT.get(),definition().subtitle("sounds.templatemod.cubemob_hurt")
-                .with(sound(Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID,"cubemob_hurt_1"))));
+        add(ModSounds.SUPER_STAR_THEME.get(),definition().subtitle("sounds.marioaddonmod.super_star_theme")
+                .with(sound(Identifier.fromNamespaceAndPath(MarioAddonMod.MOD_ID,"starman_theme")).stream())
+        );
     }
 }

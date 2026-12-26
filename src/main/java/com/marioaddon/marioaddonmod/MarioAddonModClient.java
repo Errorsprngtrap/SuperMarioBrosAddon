@@ -1,26 +1,13 @@
 package com.marioaddon.marioaddonmod;
 
 import com.marioaddon.marioaddonmod.entity.ModEntities;
-import com.marioaddon.marioaddonmod.entity.client.CubeMob.CubeMobModel;
-import com.marioaddon.marioaddonmod.entity.client.CubeMob.CubeMobRenderer;
-import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeModel;
-import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeRenderer;
-import com.marioaddon.marioaddonmod.entity.client.Giraffe.GiraffeSaddleModel;
-import com.marioaddon.marioaddonmod.entity.client.MarioBall.BallRenderer;
 import com.marioaddon.marioaddonmod.entity.client.MarioFireball.MarioFireBallModel;
 import com.marioaddon.marioaddonmod.entity.client.MarioFireball.MarioFireBallRenderer;
 import com.marioaddon.marioaddonmod.entity.client.MarioIceBall.MarioIceBallRenderer;
 import com.marioaddon.marioaddonmod.entity.client.ModModelLayerLocations;
-import com.marioaddon.marioaddonmod.entity.client.PuffBall.PuffBallModel;
-import com.marioaddon.marioaddonmod.entity.client.PuffBall.PuffBallRenderer;
-import com.marioaddon.marioaddonmod.entity.client.Rock.RockModel;
-import com.marioaddon.marioaddonmod.entity.client.Rock.RockRenderer;
-import com.marioaddon.marioaddonmod.entity.client.WarTurtle.WarTurtleModel;
-import com.marioaddon.marioaddonmod.entity.client.WarTurtle.WarTurtleRenderer;
 import com.marioaddon.marioaddonmod.keymapping.ModKeyMappings;
 import com.marioaddon.marioaddonmod.menu.ModMenuTypes;
 import com.marioaddon.marioaddonmod.menu.custom.GiftBoxSmallScreen;
-import com.marioaddon.marioaddonmod.menu.custom.WarTurtleScreen;
 import com.marioaddon.marioaddonmod.networking.packet.TestPacketC2S;
 import com.marioaddon.marioaddonmod.particles.ModParticles;
 import com.marioaddon.marioaddonmod.particles.TestParticle;
@@ -56,14 +43,6 @@ public class MarioAddonModClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-
-        EntityRenderers.register(ModEntities.CUBEMOB.get(), CubeMobRenderer::new);
-        EntityRenderers.register(ModEntities.PUFFBALL.get(), PuffBallRenderer::new);
-        EntityRenderers.register(ModEntities.WAR_TURTLE.get(), WarTurtleRenderer::new);
-        EntityRenderers.register(ModEntities.GIRAFFE.get(), GiraffeRenderer::new);
-
-        EntityRenderers.register(ModEntities.ROCK.get(), RockRenderer::new);
-        EntityRenderers.register(ModEntities.BALL.get(), BallRenderer::new);
         EntityRenderers.register(ModEntities.MARIO_FIREBALL.get(), MarioFireBallRenderer::new);
         EntityRenderers.register(ModEntities.MARIO_ICEBALL.get(), MarioIceBallRenderer::new);
 
@@ -72,15 +51,6 @@ public class MarioAddonModClient {
 
     @SubscribeEvent
     public static void  registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event){
-        event.registerLayerDefinition(ModModelLayerLocations.CUBEMOB, CubeMobModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayerLocations.PUFFBALL, PuffBallModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayerLocations.WARTURTLE, WarTurtleModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayerLocations.WARTURTLE_ARMOR, WarTurtleModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayerLocations.GIRAFFE, GiraffeModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayerLocations.GIRAFFE_SADDLE, GiraffeSaddleModel::createBodyLayer);
-
-        event.registerLayerDefinition(ModModelLayerLocations.ROCK, RockModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayerLocations.BALL, RockModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayerLocations.MARIO_FIREBALL, MarioFireBallModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayerLocations.MARIO_ICEBALL, MarioFireBallModel::createBodyLayer);
 
@@ -88,7 +58,6 @@ public class MarioAddonModClient {
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event){
-        event.register(ModMenuTypes.WARTURTLE_MENU.get(),WarTurtleScreen::new);
         event.register(ModMenuTypes.GIFTBOX_SMALL_MENU.get(), GiftBoxSmallScreen::new);
 
     }

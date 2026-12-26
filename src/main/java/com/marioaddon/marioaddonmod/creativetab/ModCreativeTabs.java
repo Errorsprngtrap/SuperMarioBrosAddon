@@ -23,7 +23,7 @@ public class ModCreativeTabs {
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.MEGA_MUSHROOM);
                         output.accept(ModItems.TEST_ITEM);
-                        output.accept(ModItems.TEST_ITEM_TWO);
+                        output.accept(ModItems.STARMAN_SONG_MUSIC_DISC);
 
                         output.accept(ModBlocks.TOAD_HOUSE_FLOOR);
                         output.accept(ModBlocks.TOAD_HOUSE_DOOR);
@@ -43,14 +43,6 @@ public class ModCreativeTabs {
                         output.accept(ModItems.TEST_LEGGINGS);
                         output.accept(ModItems.TEST_HORSE_ARMOR);
 
-                        output.accept(ModItems.CUBEMOB_SPAWN_EGG);
-                        output.accept(ModItems.PUFFBALL_SPAWN_EGG);
-                        output.accept(ModItems.WARTURTLE_SPAWN_EGG);
-                        output.accept(ModItems.GIRAFFE_SPAWN_EGG);
-
-                        output.accept(ModItems.WARTURTLE_ARMOR);
-
-                        output.accept(ModItems.ROCK);
                     })
                     .build()
     );

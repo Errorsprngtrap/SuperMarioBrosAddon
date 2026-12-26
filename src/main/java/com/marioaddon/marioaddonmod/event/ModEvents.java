@@ -2,12 +2,7 @@ package com.marioaddon.marioaddonmod.event;
 
 import com.marioaddon.marioaddonmod.CustomAbilities.ModAbilities;
 import com.marioaddon.marioaddonmod.MarioAddonMod;
-import com.marioaddon.marioaddonmod.datagen.ModDamageTypeTagProvider;
 import com.marioaddon.marioaddonmod.entity.ModEntities;
-import com.marioaddon.marioaddonmod.entity.custom.CubeMobEntity;
-import com.marioaddon.marioaddonmod.entity.custom.GiraffeEntity;
-import com.marioaddon.marioaddonmod.entity.custom.PuffBallEntity;
-import com.marioaddon.marioaddonmod.entity.custom.WarTurtleEntity;
 import com.marioaddon.marioaddonmod.item.ModItems;
 import com.marioaddon.marioaddonmod.potion.ModPotion;
 import com.marioaddon.marioaddonmod.tags.ModTags;
@@ -24,7 +19,6 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.threetag.palladium.power.PowerUtil;
 import net.threetag.palladium.power.SuperpowerUtil;
 import net.threetag.palladium.power.ability.AbilityUtil;
 
@@ -38,16 +32,11 @@ public class ModEvents {
 
     @SubscribeEvent
     public static void onRegisterAttributes(EntityAttributeCreationEvent event) {
-        event.put(ModEntities.CUBEMOB.get(), CubeMobEntity.createCubeMobAttributes().build());
-        event.put(ModEntities.PUFFBALL.get(), PuffBallEntity.createPuffBallAttributes().build());
-        event.put(ModEntities.WAR_TURTLE.get(), WarTurtleEntity.createWarTurtleAttributes().build());
-        event.put(ModEntities.GIRAFFE.get(), GiraffeEntity.createGiraffeAttributes().build());
     }
 
     @SubscribeEvent
     public static void registerSpawnPlacement(RegisterSpawnPlacementsEvent event) {
-        event.register(ModEntities.GIRAFFE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                PathfinderMob::checkMobSpawnRules,RegisterSpawnPlacementsEvent.Operation.REPLACE);
+
     }
 
 

@@ -26,13 +26,6 @@ public class ModBiomeModifiers {
         var biomes = context.lookup(Registries.BIOME);
 
         //mobs
-        context.register(SPAWN_GIRAFFE, new BiomeModifiers.AddSpawnsBiomeModifier(
-                HolderSet.direct(
-                        biomes.getOrThrow(Biomes.SAVANNA),
-                        biomes.getOrThrow(Biomes.SAVANNA_PLATEAU),
-                        biomes.getOrThrow(Biomes.WINDSWEPT_SAVANNA)),
-                WeightedList.of(List.of(new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.GIRAFFE.get(),1,8),5)))
-        ));
     }
 
     private static ResourceKey<BiomeModifier> registerKey(String name){

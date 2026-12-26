@@ -3,7 +3,6 @@ package com.marioaddon.marioaddonmod.entity.client.MarioBall;
 import com.marioaddon.marioaddonmod.MarioAddonMod;
 import com.marioaddon.marioaddonmod.entity.client.ModModelLayerLocations;
 import com.marioaddon.marioaddonmod.entity.custom.MarioBallEntity;
-import com.marioaddon.marioaddonmod.entity.custom.RockProjectileEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -18,7 +17,7 @@ public class BallRenderer extends EntityRenderer<MarioBallEntity, BallRenderStat
 
     public BallRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.model = new BallModel(context.bakeLayer(ModModelLayerLocations.ROCK));
+        this.model = new BallModel(context.bakeLayer(ModModelLayerLocations.BALL));
     }
 
     @Override

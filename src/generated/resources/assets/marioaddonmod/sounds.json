@@ -1,8 +1,11 @@
 {
-  "cubemob_hurt": {
+  "super_star_theme": {
     "sounds": [
-      "marioaddonmod:cubemob_hurt_1"
+      {
+        "name": "marioaddonmod:starman_theme",
+        "stream": true
+      }
     ],
-    "subtitle": "sounds.templatemod.cubemob_hurt"
+    "subtitle": "sounds.marioaddonmod.super_star_theme"
   }
 }

@@ -2,11 +2,9 @@ package com.marioaddon.marioaddonmod.item;
 
 import com.marioaddon.marioaddonmod.MarioAddonMod;
 import com.marioaddon.marioaddonmod.armormaterial.ModArmorMaterials;
+import com.marioaddon.marioaddonmod.datagen.ModJukeboxSongs;
 import com.marioaddon.marioaddonmod.entity.ModEntities;
 import com.marioaddon.marioaddonmod.item.Custom.Question_Mark;
-import com.marioaddon.marioaddonmod.item.Custom.RockItem;
-import com.marioaddon.marioaddonmod.item.Custom.TestItemComponent;
-import com.marioaddon.marioaddonmod.item.Custom.WarTurtleArmor;
 import com.marioaddon.marioaddonmod.toolmaterial.ModToolMaterial;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -16,8 +14,6 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.threetag.palladium.Palladium;
-import net.threetag.palladium.entity.PlayerSlot;
 import net.threetag.palladium.item.PalladiumItemComponents;
 import net.threetag.palladium.power.Power;
 import net.threetag.palladium.registry.PalladiumRegistryKeys;
@@ -138,11 +134,6 @@ public class ModItems {
                 return properties.stacksTo(1);
             });
 
-    public static final DeferredItem<Item> TEST_ITEM_TWO = ITEMS.registerItem(
-            "test_item2",
-            properties ->  new TestItemComponent(properties)
-    );
-
     public static final DeferredItem<Item> TEST_SWORD = ITEMS.registerSimpleItem(
             "test_sword",
             properties ->  properties.sword(ModToolMaterial.TestMaterial,2,2)
@@ -197,34 +188,9 @@ public class ModItems {
             properties -> new Item(properties.horseArmor(ModArmorMaterials.TEST_ARMOR_MATERIAL))
     );
 
-    public static final DeferredItem<Item> CUBEMOB_SPAWN_EGG = ITEMS.registerItem(
-            "cuibemob_spawn_egg".toLowerCase(Locale.ROOT),
-            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.CUBEMOB.get()))
-    );
-
-    public static final DeferredItem<Item> PUFFBALL_SPAWN_EGG = ITEMS.registerItem(
-            "puffball_spawn_egg".toLowerCase(Locale.ROOT),
-            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.PUFFBALL.get()))
-    );
-
-    public static final DeferredItem<Item> WARTURTLE_SPAWN_EGG = ITEMS.registerItem(
-            "war_turtle_spawn_egg".toLowerCase(Locale.ROOT),
-            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.WAR_TURTLE.get()))
-    );
-
-    public static final DeferredItem<Item> WARTURTLE_ARMOR = ITEMS.registerItem(
-            "warturtle_armor",
-            properties -> new WarTurtleArmor(properties.durability(200))
-    );
-
-    public static final DeferredItem<Item> GIRAFFE_SPAWN_EGG = ITEMS.registerItem(
-            "girffe_spawn_egg".toLowerCase(Locale.ROOT),
-            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.GIRAFFE.get()))
-    );
-
-    public static final DeferredItem<Item> ROCK = ITEMS.registerItem(
-            "rock",
-            properties -> new RockItem(properties.stacksTo(64))
+    public static final DeferredItem<Item> STARMAN_SONG_MUSIC_DISC = ITEMS.registerItem(
+            "starman_song_music_disc",
+            properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.SUPER_STAR_THEME_KEY).stacksTo(1))
     );
 
     public static void register(IEventBus eventBus){

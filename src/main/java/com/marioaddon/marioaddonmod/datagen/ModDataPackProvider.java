@@ -20,7 +20,8 @@ public class ModDataPackProvider extends DatapackBuiltinEntriesProvider {
             .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
             .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
-            ;
+            .add(Registries.JUKEBOX_SONG,ModJukeboxSongs::bootstrap);
+    ;
 
     public ModDataPackProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, BUILDER, Set.of(MarioAddonMod.MOD_ID));

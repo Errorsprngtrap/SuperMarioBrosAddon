@@ -22,6 +22,7 @@ public class ModModelProviders extends ModelProvider {
         //items
         itemModels.generateFlatItem(ModItems.TEST_ITEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.QUESTION_BLOCK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.STARMAN_SONG_MUSIC_DISC.get(), ModelTemplates.FLAT_ITEM);
 
         itemModels.generateFlatItem(ModItems.MEGA_MUSHROOM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SUPER_MUSHROOM.get(), ModelTemplates.FLAT_ITEM);
@@ -33,7 +34,6 @@ public class ModModelProviders extends ModelProvider {
         itemModels.generateFlatItem(ModItems.ICE_FLOWER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.GOLD_FLOWER.get(), ModelTemplates.FLAT_ITEM);
 
-        itemModels.generateFlatItem(ModItems.TEST_ITEM_TWO.get(), ModelTemplates.FLAT_ITEM);
 
         itemModels.generateFlatItem(ModItems.TEST_SWORD.get(),ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.TEST_PICKAXE.get(),ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -55,16 +55,7 @@ public class ModModelProviders extends ModelProvider {
 
         itemModels.generateFlatItem(ModItems.TEST_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
 
-        itemModels.generateFlatItem(ModItems.CUBEMOB_SPAWN_EGG.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.PUFFBALL_SPAWN_EGG.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.WARTURTLE_SPAWN_EGG.get(),ModelTemplates.FLAT_ITEM);
 
-        itemModels.generateFlatItem(ModItems.GIRAFFE_SPAWN_EGG.get(),ModelTemplates.FLAT_ITEM);
-
-
-        itemModels.generateFlatItem(ModItems.WARTURTLE_ARMOR.get(),ModelTemplates.FLAT_ITEM);
-
-        itemModels.declareCustomModelItem(ModItems.ROCK.get());
         //blocks
         blockModels.createTrivialCube(ModBlocks.TOAD_HOUSE_FLOOR.get());
         blockModels.createDoor(ModBlocks.TOAD_HOUSE_DOOR.get());

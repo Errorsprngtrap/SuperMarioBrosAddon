@@ -2,7 +2,6 @@ package com.marioaddon.marioaddonmod.menu;
 
 import com.marioaddon.marioaddonmod.MarioAddonMod;
 import com.marioaddon.marioaddonmod.menu.custom.GiftBoxSmallMenu;
-import com.marioaddon.marioaddonmod.menu.custom.WarTurtleMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -14,9 +13,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MarioAddonMod.MOD_ID);
-
-    public static final DeferredHolder<MenuType<?>,MenuType<WarTurtleMenu>> WARTURTLE_MENU =
-            registerMenuTypes("warturtle_menu",WarTurtleMenu::create);
 
     public static final DeferredHolder<MenuType<?>,MenuType<GiftBoxSmallMenu>> GIFTBOX_SMALL_MENU =
             registerMenuTypes("giftbox_small_menu",GiftBoxSmallMenu::new);
